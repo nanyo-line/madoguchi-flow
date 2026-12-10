@@ -1,0 +1,4077 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-07T00:00:00",
+  "events": [
+    {
+      "event_id": "EV01",
+      "name": "転入",
+      "name_kana": "てんにゅう",
+      "sort_no": 10,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV02",
+      "name": "転居",
+      "name_kana": "てんきょ",
+      "sort_no": 20,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV03",
+      "name": "転出",
+      "name_kana": "てんしゅつ",
+      "sort_no": 30,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV04",
+      "name": "結婚",
+      "name_kana": "けっこん",
+      "sort_no": 40,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV05",
+      "name": "離婚",
+      "name_kana": "りこん",
+      "sort_no": 50,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV06",
+      "name": "出生",
+      "name_kana": "しゅっせい",
+      "sort_no": 60,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV07",
+      "name": "おくやみ",
+      "name_kana": "おくやみ",
+      "sort_no": 70,
+      "enabled": true,
+      "deleted": false
+    },
+    {
+      "event_id": "EV08",
+      "name": "おくやみワンストップ",
+      "name_kana": "おくやみわんすとっぷ",
+      "sort_no": 80,
+      "enabled": true,
+      "deleted": false
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "CAT01",
+      "code": "住民",
+      "name": "住民登録",
+      "sort_no": 10,
+      "deleted": false,
+      "last_seq": 15
+    },
+    {
+      "category_id": "CAT02",
+      "code": "戸籍",
+      "name": "戸籍",
+      "sort_no": 20,
+      "deleted": false,
+      "last_seq": 7
+    },
+    {
+      "category_id": "CAT03",
+      "code": "国保",
+      "name": "国民健康保険・年金",
+      "sort_no": 30,
+      "deleted": false,
+      "last_seq": 23
+    },
+    {
+      "category_id": "CAT04",
+      "code": "税",
+      "name": "税",
+      "sort_no": 40,
+      "deleted": false,
+      "last_seq": 10
+    },
+    {
+      "category_id": "CAT05",
+      "code": "子育て",
+      "name": "子育て",
+      "sort_no": 50,
+      "deleted": false,
+      "last_seq": 33
+    },
+    {
+      "category_id": "CAT06",
+      "code": "介護",
+      "name": "高齢・介護",
+      "sort_no": 60,
+      "deleted": false,
+      "last_seq": 6
+    },
+    {
+      "category_id": "CAT07",
+      "code": "障がい",
+      "name": "障がい福祉",
+      "sort_no": 70,
+      "deleted": false,
+      "last_seq": 12
+    },
+    {
+      "category_id": "CAT08",
+      "code": "水道",
+      "name": "上下水道",
+      "sort_no": 80,
+      "deleted": false,
+      "last_seq": 3
+    },
+    {
+      "category_id": "CAT09",
+      "code": "環境",
+      "name": "環境",
+      "sort_no": 90,
+      "deleted": false,
+      "last_seq": 5
+    },
+    {
+      "category_id": "CAT10",
+      "code": "住宅",
+      "name": "住宅",
+      "sort_no": 100,
+      "deleted": false,
+      "last_seq": 5
+    },
+    {
+      "category_id": "CAT11",
+      "code": "教育",
+      "name": "教育",
+      "sort_no": 110,
+      "deleted": false,
+      "last_seq": 5
+    },
+    {
+      "category_id": "CAT12",
+      "code": "他",
+      "name": "その他",
+      "sort_no": 120,
+      "deleted": false,
+      "last_seq": 5
+    }
+  ],
+  "procedures": [
+    {
+      "proc_no": "住民-001",
+      "category_id": "CAT01",
+      "short_name": "転入届を出す",
+      "formal_name": "転入届",
+      "summary": null,
+      "items": [
+        "転出証明書（前の住所地で発行されたもの）",
+        "マイナンバーカード（お持ちの方）",
+        "在留カードまたは特別永住者証明書（外国人の方）"
+      ],
+      "notes": null,
+      "deadline": "住み始めた日から14日以内",
+      "who": "本人、世帯主など",
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-002",
+      "category_id": "CAT01",
+      "short_name": "転居届を出す",
+      "formal_name": "転居届",
+      "summary": null,
+      "items": [
+        "マイナンバーカード（お持ちの方）",
+        "在留カードまたは特別永住者証明書（外国人の方）"
+      ],
+      "notes": null,
+      "deadline": "住み始めた日から14日以内",
+      "who": "本人、世帯主など",
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-003",
+      "category_id": "CAT01",
+      "short_name": "転出届を出す",
+      "formal_name": "転出届",
+      "summary": null,
+      "items": [
+        "マイナンバーカード（お持ちの方）",
+        "在留カードまたは特別永住者証明書（外国人の方）"
+      ],
+      "notes": "住み始めた日から14日以内に、転出証明書（またはマイナンバーカード）を持って、新しい住所地の市区町村で転入届をしてください",
+      "deadline": "新しい住所地に住む14日前から受け付けます",
+      "who": "本人、世帯主など",
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-004",
+      "category_id": "CAT01",
+      "short_name": "マイナンバーカードの住所変更",
+      "formal_name": "マイナンバーカードの住所変更手続き",
+      "summary": null,
+      "items": [
+        "マイナンバーカード"
+      ],
+      "notes": "転出の場合は、新しく住み始める自治体で変更してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-005",
+      "category_id": "CAT01",
+      "short_name": "署名用電子証明書の再発行",
+      "formal_name": "署名用電子証明書の再発行手続き",
+      "summary": null,
+      "items": [
+        "マイナンバーカード"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-006",
+      "category_id": "CAT01",
+      "short_name": "印鑑登録をする",
+      "formal_name": "印鑑登録",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-007",
+      "category_id": "CAT01",
+      "short_name": "マイナンバーカードの氏名変更",
+      "formal_name": "マイナンバーカードの氏名変更手続き",
+      "summary": null,
+      "items": [
+        "マイナンバーカード"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-008",
+      "category_id": "CAT01",
+      "short_name": "世帯主変更届を出す",
+      "formal_name": "世帯主変更届",
+      "summary": null,
+      "items": [
+        "委任状（代理人が手続きする場合）"
+      ],
+      "notes": null,
+      "deadline": "世帯主が変わってから14日以内",
+      "who": "残った世帯の方、代理人",
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-009",
+      "category_id": "CAT01",
+      "short_name": "世帯を変更する（合併・分離）",
+      "formal_name": "世帯合併・世帯分離などの世帯変更届",
+      "summary": null,
+      "items": null,
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-010",
+      "category_id": "CAT01",
+      "short_name": "亡くなった方の住民票（除票）を取る",
+      "formal_name": "住民票（除票）の交付申請",
+      "summary": null,
+      "items": [
+        "委任状（代理人が手続きする場合）"
+      ],
+      "notes": "死亡届を提出した自治体では、住民票（除票）は翌開庁日から取得できます",
+      "deadline": null,
+      "who": "除票を手続きに使用する方、代理人",
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-011",
+      "category_id": "CAT01",
+      "short_name": "印鑑登録の廃止について",
+      "formal_name": "印鑑登録の廃止",
+      "summary": null,
+      "items": null,
+      "notes": "手続きは不要です。自動的に登録が廃止になります。印鑑登録証（カード）は処分してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-012",
+      "category_id": "CAT01",
+      "short_name": "マイナンバーカードの返納",
+      "formal_name": "マイナンバーカードの返納手続き",
+      "summary": null,
+      "items": [
+        "亡くなった方のマイナンバーカード"
+      ],
+      "notes": "返納の義務はありません。死亡に伴う手続きで亡くなった方のマイナンバーが必要な場合があるため、しばらくお持ちいただくことをお勧めします",
+      "deadline": null,
+      "who": "ご遺族の方など",
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-013",
+      "category_id": "CAT01",
+      "short_name": "在留カードなどの返納",
+      "formal_name": "在留カードまたは特別永住者証明書の返納",
+      "summary": null,
+      "items": null,
+      "notes": "市役所ではなく、住居地を管轄する地方出入国在留管理官署で手続きが必要です",
+      "deadline": null,
+      "who": "ご遺族の方など",
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-014",
+      "category_id": "CAT01",
+      "short_name": "出生届と同時にマイナンバーカードを申請する",
+      "formal_name": "マイナンバーカードの申請（出生届と同時）",
+      "summary": null,
+      "items": null,
+      "notes": "カードは約1週間後に簡易書留で届きます（混雑状況により日数が伸びる場合があります）。申請しない場合は、後日マイナンバーの通知が郵送で届きます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "proc_no": "住民-015",
+      "category_id": "CAT01",
+      "short_name": "マイナンバーカードの再申請の相談",
+      "formal_name": "マイナンバーカードの再申請手続き",
+      "summary": null,
+      "items": null,
+      "notes": "転出先の市区町村に相談してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-001",
+      "category_id": "CAT02",
+      "short_name": "婚姻届を出す",
+      "formal_name": "婚姻届",
+      "summary": null,
+      "items": [
+        "婚姻届出用紙（全国共通のもの）",
+        "結婚されるお二人の署名",
+        "証人（成年2人）の署名"
+      ],
+      "notes": "当直に提出された場合は、本籍や住所等の確認ができないため、後日再来庁をお願いすることがあります。できるだけ平日に窓口で審査を済ませてから提出してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-002",
+      "category_id": "CAT02",
+      "short_name": "離婚届を出す",
+      "formal_name": "離婚届",
+      "summary": null,
+      "items": [
+        "離婚届出用紙（全国共通のもの）",
+        "夫婦双方の署名（協議離婚の場合）",
+        "証人（成年2人）の署名（協議離婚の場合）",
+        "審判書謄本（調停・裁判離婚の場合）"
+      ],
+      "notes": "未成年のお子さんがいるときは、夫婦の一方または双方を親権者と定めてください",
+      "deadline": "調停・裁判離婚の場合は、調停の成立または審判・判決の確定した日から10日以内",
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-003",
+      "category_id": "CAT02",
+      "short_name": "出生届を出す",
+      "formal_name": "出生届",
+      "summary": null,
+      "items": [
+        "出生証明書付き出生届（医師・助産師等が作成したもの）"
+      ],
+      "notes": null,
+      "deadline": "お子さまが生まれたら14日以内",
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-004",
+      "category_id": "CAT02",
+      "short_name": "死亡届を出す",
+      "formal_name": "死亡届",
+      "summary": null,
+      "items": [
+        "死亡診断書（死亡届の左側が届出用紙になっています）"
+      ],
+      "notes": "死亡届の提出のあと、火葬許可の申請をして火葬許可証を受け取ってください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-005",
+      "category_id": "CAT02",
+      "short_name": "子どもの戸籍の届出の相談",
+      "formal_name": "入籍届・養子縁組届・養子離縁届など",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-006",
+      "category_id": "CAT02",
+      "short_name": "離婚後も婚姻中の姓を使う届",
+      "formal_name": "離婚の際に称していた氏を称する届（戸籍法77条の2の届）",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "戸籍-007",
+      "category_id": "CAT02",
+      "short_name": "亡くなった方の戸籍証明を取る",
+      "formal_name": "戸籍証明の交付請求",
+      "summary": null,
+      "items": [
+        "委任状（代理人が手続きする場合）"
+      ],
+      "notes": "本籍地が他の自治体の方については、戸籍を取得できるようになるまで2週間程度かかる場合があります",
+      "deadline": null,
+      "who": "亡くなった方と同じ戸籍に記載されている方、直系親族、配偶者、戸籍を手続きに使用する方、代理人",
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-001",
+      "category_id": "CAT03",
+      "short_name": "国保に入る",
+      "formal_name": "国民健康保険の加入手続き",
+      "summary": "会社を辞めた人などが入る保険です",
+      "items": [
+        "健康保険の資格喪失証明書（勤務先の健康保険の資格が切れた方）"
+      ],
+      "notes": "資格確認書は後日郵送されます（マイナ保険証をお持ちではない方のみ）",
+      "deadline": "資格喪失日より14日以内",
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-002",
+      "category_id": "CAT03",
+      "short_name": "国保をやめる",
+      "formal_name": "国民健康保険の脱退手続き",
+      "summary": null,
+      "items": [
+        "国民健康保険の資格確認書",
+        "勤務先の資格確認書（勤務先の健康保険の扶養に入る場合。未交付のときは加入したことを証明するもの）"
+      ],
+      "notes": "資格確認書は、転出日まで使う予定のある方は、転出後に郵送で返却することもできます",
+      "deadline": "亡くなってから14日以内（おくやみの場合）",
+      "who": "世帯主、相続人、代理人",
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-003",
+      "category_id": "CAT03",
+      "short_name": "国保の資格確認書の交付を受ける",
+      "formal_name": "国民健康保険の資格確認書の交付",
+      "summary": null,
+      "items": [
+        "変更前の資格確認書（交付を受けている方のみ）"
+      ],
+      "notes": "マイナ保険証をお持ちではない方のみ。後日郵送される場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-004",
+      "category_id": "CAT03",
+      "short_name": "後期高齢者医療の資格確認書の交付を受ける",
+      "formal_name": "後期高齢者医療制度の資格確認書の交付",
+      "summary": null,
+      "items": [
+        "特定同一世帯所属者証明書（お持ちの方）",
+        "旧被扶養者異動連絡票（お持ちの方）"
+      ],
+      "notes": "マイナ保険証をお持ちではない方のみ。転入のときは、保険料の軽減に当たるかどうかもあわせて確認します",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-005",
+      "category_id": "CAT03",
+      "short_name": "後期高齢者医療の資格確認書を返す",
+      "formal_name": "後期高齢者医療制度の資格確認書の返却",
+      "summary": null,
+      "items": [
+        "後期高齢者医療資格確認書"
+      ],
+      "notes": "マイナ保険証をお持ちではない方のみ。医療機関にかかっていた方は、医療機関での精算後に返却してください",
+      "deadline": null,
+      "who": "ご遺族の方、代理人",
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-006",
+      "category_id": "CAT03",
+      "short_name": "後期高齢者医療の負担区分等証明書の受取・確認",
+      "formal_name": "負担区分等証明書の受取・負担区分の確認",
+      "summary": null,
+      "items": [
+        "負担区分等証明書（前の住所地で発行されたもの）"
+      ],
+      "notes": "転出のときは証明書を受け取り、転出先へ提出してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-007",
+      "category_id": "CAT03",
+      "short_name": "各種認定証の申請",
+      "formal_name": "限度額適用認定証などの申請",
+      "summary": null,
+      "items": null,
+      "notes": "認定証の種類（限度額適用認定証、限度額適用・標準負担額減額認定証、特定疾病療養受療証など）により、必要なものが異なります。窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-008",
+      "category_id": "CAT03",
+      "short_name": "各種認定証の変更",
+      "formal_name": "各種認定証の変更手続き",
+      "summary": null,
+      "items": [
+        "限度額適用認定証",
+        "限度額適用・標準負担額減額認定証",
+        "特定疾病療養受療証など"
+      ],
+      "notes": "勤務先の健康保険に加入の方は、勤務先へお問い合わせください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-009",
+      "category_id": "CAT03",
+      "short_name": "各種認定証を返す",
+      "formal_name": "各種認定証の返却",
+      "summary": null,
+      "items": [
+        "限度額適用認定証",
+        "限度額適用・標準負担額減額認定証",
+        "特定疾病療養受療証など"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-010",
+      "category_id": "CAT03",
+      "short_name": "特定疾病療養受療証の申請",
+      "formal_name": "特定疾病療養受療証の申請・交付",
+      "summary": null,
+      "items": [
+        "旧住所の特定疾病療養受療証（転居の場合）"
+      ],
+      "notes": "県内で引越した方で、今までお持ちだった方は申請が不要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-011",
+      "category_id": "CAT03",
+      "short_name": "国民年金に入る",
+      "formal_name": "国民年金の加入手続き",
+      "summary": null,
+      "items": [
+        "健康保険の資格喪失証明書（勤務先の健康保険の資格が切れた方）"
+      ],
+      "notes": "20歳から60歳未満の方が対象です",
+      "deadline": "資格喪失日より14日以内",
+      "who": null,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-012",
+      "category_id": "CAT03",
+      "short_name": "年金の住所変更",
+      "formal_name": "年金の住所変更手続き",
+      "summary": null,
+      "items": null,
+      "notes": "共済年金の方は共済組合へ、農業者年金の方は農協へお問い合わせください。住民票コードが「未収録」の方のみ、窓口で手続きが必要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-013",
+      "category_id": "CAT03",
+      "short_name": "年金の氏名変更",
+      "formal_name": "年金の氏名変更手続き",
+      "summary": null,
+      "items": null,
+      "notes": "共済年金の方は共済組合へ届け出てください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-014",
+      "category_id": "CAT03",
+      "short_name": "国保の産前産後期間の保険料軽減",
+      "formal_name": "産前産後期間に係る国民健康保険料軽減の手続き",
+      "summary": null,
+      "items": [
+        "産前産後期間に係る国民健康保険料軽減届出書",
+        "母子健康手帳の写し（表紙と、出産者と出生者の関係がわかるページ）"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-015",
+      "category_id": "CAT03",
+      "short_name": "出産育児一時金の支給申請",
+      "formal_name": "出産育児一時金支給申請",
+      "summary": null,
+      "items": [
+        "出産育児一時金支給申請書",
+        "世帯主の口座番号がわかるもの",
+        "出産費用の領収・明細書の写し（病院でもらったもの）",
+        "代理契約に関する合意文書の写し（病院でもらったもの）"
+      ],
+      "notes": "国民健康保険以外の健康保険に加入している方は、同様の制度があります。加入している健康保険の担当者にお問い合わせください。支給額は制度により決まっています",
+      "deadline": null,
+      "who": null,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-016",
+      "category_id": "CAT03",
+      "short_name": "高額療養費の支給申請",
+      "formal_name": "高額療養費などの支給申請",
+      "summary": null,
+      "items": [
+        "医療を受けた方の領収書",
+        "世帯主または相続人の口座番号がわかるもの"
+      ],
+      "notes": "医療機関にかかっていた方は、医療機関での精算後に申請してください。国民健康保険と後期高齢者医療制度のどちらでも申請できます",
+      "deadline": "受診日から2年以内",
+      "who": "世帯主、相続人、代理人",
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-017",
+      "category_id": "CAT03",
+      "short_name": "葬祭費の支給申請",
+      "formal_name": "葬祭費支給申請",
+      "summary": null,
+      "items": [
+        "葬祭費支給申請書",
+        "葬祭を行った方の口座番号がわかるもの"
+      ],
+      "notes": "支給額は自治体により異なります。社会保険に加入していた場合は、市役所ではなく加入先の保険者（会社など）へ申請してください",
+      "deadline": "葬祭を行った日から2年以内",
+      "who": "喪主または施主の方、代理人",
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-018",
+      "category_id": "CAT03",
+      "short_name": "国民年金の資格喪失について",
+      "formal_name": "国民年金の資格喪失",
+      "summary": null,
+      "items": null,
+      "notes": "死亡届の提出により、自動的に資格は喪失します。手続きは不要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-019",
+      "category_id": "CAT03",
+      "short_name": "未支給年金の請求",
+      "formal_name": "未支給年金の請求または死亡届（年金）",
+      "summary": null,
+      "items": [
+        "年金証書",
+        "年金請求者の預金通帳"
+      ],
+      "notes": "厚生年金は年金事務所、共済年金は共済組合、農業者年金は農協での手続きになる場合があります。まず窓口で相談してください",
+      "deadline": "未支給年金は、年金支給日の翌月初日から5年以内",
+      "who": "亡くなった方と生計が同一だった方",
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-020",
+      "category_id": "CAT03",
+      "short_name": "年金給付の相談",
+      "formal_name": "遺族年金などの年金給付の確認と相談",
+      "summary": null,
+      "items": null,
+      "notes": "遺族基礎年金、国民年金寡婦年金、国民年金死亡一時金など、受けられる給付がないか確認します。必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-021",
+      "category_id": "CAT03",
+      "short_name": "海外転出時の年金の相談",
+      "formal_name": "国民年金の任意加入・保険料精算の相談",
+      "summary": null,
+      "items": null,
+      "notes": "海外へ出国する方が対象です。これからの年金について相談できます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-022",
+      "category_id": "CAT03",
+      "short_name": "マイナ保険証の利用登録",
+      "formal_name": "マイナ保険証の利用登録",
+      "summary": null,
+      "items": [
+        "マイナンバーカード"
+      ],
+      "notes": "スマートフォンやパソコンからマイナポータルで、または医療機関等の顔認証機能付きカードリーダーで手続きできます。親権者の方が市役所にカードを持参して手続きすることもできます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "proc_no": "国保-023",
+      "category_id": "CAT03",
+      "short_name": "国保をそのまま続ける手続き",
+      "formal_name": "国民健康保険の継続手続き（修学・住所地特例）",
+      "summary": null,
+      "items": [
+        "在学証明書（修学のために転出する方）",
+        "在園証明書（住所地特例に該当する施設に転出する方）"
+      ],
+      "notes": "修学のため、または住所地特例に該当する施設へ転出する方が、今までの自治体の国民健康保険をそのまま続けるための手続きです",
+      "deadline": null,
+      "who": null,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-001",
+      "category_id": "CAT04",
+      "short_name": "口座振替の申請",
+      "formal_name": "口座振替の申請",
+      "summary": null,
+      "items": [
+        "預金通帳",
+        "通帳の届出印"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-002",
+      "category_id": "CAT04",
+      "short_name": "口座振替の変更",
+      "formal_name": "口座振替の変更",
+      "summary": null,
+      "items": [
+        "預金通帳",
+        "通帳の届出印"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-003",
+      "category_id": "CAT04",
+      "short_name": "口座振替の廃止・変更",
+      "formal_name": "口座振替の廃止・変更",
+      "summary": null,
+      "items": [
+        "預貯金通帳",
+        "通帳の届出印",
+        "納税（入）通知書"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": "ご遺族の方など",
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-004",
+      "category_id": "CAT04",
+      "short_name": "納税管理人の届出・解任・相談",
+      "formal_name": "納税管理人に関する手続き",
+      "summary": null,
+      "items": null,
+      "notes": "海外に転出される方、市内に土地や家屋をお持ちの方、海外から転入される方で納税管理人を定めている方が対象です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-005",
+      "category_id": "CAT04",
+      "short_name": "納付相談",
+      "formal_name": "税・料等の納付相談",
+      "summary": null,
+      "items": [
+        "納税（入）通知書（お持ちの方）"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-006",
+      "category_id": "CAT04",
+      "short_name": "原付バイク・小型特殊の所有申告",
+      "formal_name": "所有申告（軽自動車税）",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-007",
+      "category_id": "CAT04",
+      "short_name": "原付バイク・小型特殊の廃車申告",
+      "formal_name": "廃車申告（軽自動車税）",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-008",
+      "category_id": "CAT04",
+      "short_name": "軽自動車税の申告（相続）",
+      "formal_name": "軽自動車税（種別割）の申告",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": "当該年度の翌4月1日まで",
+      "who": "相続人、代理人",
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-009",
+      "category_id": "CAT04",
+      "short_name": "所得課税証明書を取る",
+      "formal_name": "所得課税証明書の取得",
+      "summary": null,
+      "items": [
+        "本人確認書類（マイナンバーカードなど）"
+      ],
+      "notes": "転出先の市町村で各種手続きをする際に提出を求められることがあります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-001",
+      "category_id": "CAT05",
+      "short_name": "児童手当の申請",
+      "formal_name": "児童手当の申請",
+      "summary": null,
+      "items": [
+        "請求者の通帳"
+      ],
+      "notes": "公務員世帯の方は勤務先で申請してください。公金受取口座の場合は通帳は不要です。必要なものがそろっていなくても窓口へお越しください",
+      "deadline": "事由の翌日から起算して15日以内",
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-002",
+      "category_id": "CAT05",
+      "short_name": "児童手当の受給者変更",
+      "formal_name": "児童手当の受給者変更など",
+      "summary": null,
+      "items": [
+        "請求者の通帳"
+      ],
+      "notes": "新たに申請する方が公務員の場合は、勤務先に申請してください。公金受取口座の場合は通帳は不要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-003",
+      "category_id": "CAT05",
+      "short_name": "児童手当の資格消滅届",
+      "formal_name": "児童手当資格消滅届",
+      "summary": null,
+      "items": null,
+      "notes": "公務員世帯の方は勤務先にお問い合わせください。転出先での申請が遅れないよう注意してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-004",
+      "category_id": "CAT05",
+      "short_name": "児童手当の受給資格の喪失・減額届",
+      "formal_name": "児童手当の受給資格の喪失または減額の届出",
+      "summary": null,
+      "items": [
+        "委任状（代理人が手続きする場合）"
+      ],
+      "notes": "受給者（保護者）の方が亡くなった場合と、お子さんが亡くなった場合のどちらも届出が必要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-005",
+      "category_id": "CAT05",
+      "short_name": "子ども医療費助成の申請",
+      "formal_name": "子ども医療費助成の申請",
+      "summary": null,
+      "items": [
+        "健康保険の資格がわかるもの（子）",
+        "前住所地の所得課税証明書（転入1年以内の方など）",
+        "同意書（受付窓口でお渡しします）"
+      ],
+      "notes": "所得課税証明書が必要かどうかは自治体により異なります。認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-006",
+      "category_id": "CAT05",
+      "short_name": "子ども医療費受給者証の住所変更",
+      "formal_name": "子ども医療費受給者証の住所変更",
+      "summary": null,
+      "items": [
+        "子ども医療費受給者証"
+      ],
+      "notes": "変更届の提出が必要です。同意書や認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-007",
+      "category_id": "CAT05",
+      "short_name": "子ども医療費助成の受給者証の変更・喪失",
+      "formal_name": "子ども医療費助成の受給者証の変更・喪失",
+      "summary": null,
+      "items": [
+        "子ども医療費受給者証",
+        "健康保険の資格がわかるもの（子）",
+        "同意書（受付窓口でお渡しします）"
+      ],
+      "notes": "認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-008",
+      "category_id": "CAT05",
+      "short_name": "子ども医療費の受給資格の変更・喪失届",
+      "formal_name": "子ども医療費の受給者資格変更届または喪失届",
+      "summary": null,
+      "items": [
+        "子ども医療費受給者証"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-009",
+      "category_id": "CAT05",
+      "short_name": "子ども医療費の受給資格の喪失届",
+      "formal_name": "子ども医療費の受給者資格の喪失届",
+      "summary": null,
+      "items": [
+        "子ども医療費受給者証"
+      ],
+      "notes": null,
+      "deadline": "亡くなってから14日以内",
+      "who": "保護者の方",
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-010",
+      "category_id": "CAT05",
+      "short_name": "児童扶養手当の申請・相談",
+      "formal_name": "児童扶養手当の認定請求・相談",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-011",
+      "category_id": "CAT05",
+      "short_name": "児童扶養手当の住所変更",
+      "formal_name": "児童扶養手当の住所変更",
+      "summary": null,
+      "items": null,
+      "notes": "世帯構成に変更がある方は、別に手続きが必要になる場合があります。必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-012",
+      "category_id": "CAT05",
+      "short_name": "児童扶養手当の資格喪失",
+      "formal_name": "児童扶養手当の資格喪失",
+      "summary": null,
+      "items": [
+        "児童扶養手当証書"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-013",
+      "category_id": "CAT05",
+      "short_name": "児童扶養手当の受給資格の喪失・減額届",
+      "formal_name": "児童扶養手当の受給資格の喪失または減額の届出",
+      "summary": null,
+      "items": [
+        "児童扶養手当証書（お手元にある場合）"
+      ],
+      "notes": "手続きが遅れると、支給済みの手当を返還していただく場合があります",
+      "deadline": "事由発生後速やかに",
+      "who": null,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-014",
+      "category_id": "CAT05",
+      "short_name": "ひとり親家庭等医療費助成の申請・相談",
+      "formal_name": "ひとり親家庭等医療費助成の相談・申請",
+      "summary": null,
+      "items": [
+        "健康保険の資格がわかるもの（親・子）",
+        "前住所地の所得課税証明書",
+        "戸籍謄本（親・子）",
+        "同意書（受付窓口でお渡しします）"
+      ],
+      "notes": "所得課税証明書が必要かどうかは自治体により異なります。認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-015",
+      "category_id": "CAT05",
+      "short_name": "ひとり親家庭等医療費受給者証の住所変更",
+      "formal_name": "ひとり親家庭等医療費受給者証の住所変更",
+      "summary": null,
+      "items": [
+        "ひとり親家庭等医療費受給者証"
+      ],
+      "notes": "変更届の提出が必要です。同意書や認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-016",
+      "category_id": "CAT05",
+      "short_name": "ひとり親家庭等医療費助成の資格変更・喪失",
+      "formal_name": "ひとり親家庭等医療費助成の資格変更届または喪失届",
+      "summary": null,
+      "items": [
+        "ひとり親家庭等医療費受給者証"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-017",
+      "category_id": "CAT05",
+      "short_name": "ひとり親家庭等医療費の受給資格の喪失届",
+      "formal_name": "ひとり親家庭等医療費の受給資格の喪失届",
+      "summary": null,
+      "items": [
+        "ひとり親家庭等医療費受給者証"
+      ],
+      "notes": "受給者（保護者）の方が亡くなった場合と、お子さんが亡くなった場合のどちらも届出が必要です",
+      "deadline": "亡くなってから14日以内",
+      "who": null,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-018",
+      "category_id": "CAT05",
+      "short_name": "特別児童扶養手当の相談・申請",
+      "formal_name": "特別児童扶養手当の相談・申請",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-019",
+      "category_id": "CAT05",
+      "short_name": "特別児童扶養手当の住所変更",
+      "formal_name": "特別児童扶養手当の住所変更",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-020",
+      "category_id": "CAT05",
+      "short_name": "特別児童扶養手当の受給者変更",
+      "formal_name": "特別児童扶養手当の受給者変更",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-021",
+      "category_id": "CAT05",
+      "short_name": "特別児童扶養手当の受給資格の喪失・減額届",
+      "formal_name": "特別児童扶養手当の受給資格の喪失または減額の届出",
+      "summary": null,
+      "items": [
+        "委任状（代理人が手続きする場合）"
+      ],
+      "notes": "受給者（保護者）の方が亡くなった場合と、お子さんが亡くなった場合のどちらも届出が必要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-022",
+      "category_id": "CAT05",
+      "short_name": "保育園の入園相談・申込",
+      "formal_name": "保育園の入園相談・利用申込",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口（または各施設）で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-023",
+      "category_id": "CAT05",
+      "short_name": "保育園の退園手続き",
+      "formal_name": "保育園・認定こども園の退園手続き",
+      "summary": null,
+      "items": null,
+      "notes": "各施設に相談してください",
+      "deadline": "亡くなってから14日以内（お子さんが亡くなった場合）",
+      "who": null,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-024",
+      "category_id": "CAT05",
+      "short_name": "保育園の住所・氏名変更",
+      "formal_name": "保育園の住所・氏名変更など",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-025",
+      "category_id": "CAT05",
+      "short_name": "放課後児童クラブの入会",
+      "formal_name": "放課後児童クラブ（児童館）の入会",
+      "summary": null,
+      "items": [
+        "雇用証明書など"
+      ],
+      "notes": "詳しくは各児童センター（児童館）までお問い合わせください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-026",
+      "category_id": "CAT05",
+      "short_name": "放課後児童クラブの退会",
+      "formal_name": "放課後児童クラブ（児童館）の退会",
+      "summary": null,
+      "items": null,
+      "notes": "通っていた児童館で手続きします",
+      "deadline": "亡くなってから14日以内",
+      "who": "保護者の方",
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-027",
+      "category_id": "CAT05",
+      "short_name": "乳幼児健診・予防接種の相談",
+      "formal_name": "乳幼児健診・予防接種等の相談",
+      "summary": null,
+      "items": [
+        "母子健康手帳"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 270,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-028",
+      "category_id": "CAT05",
+      "short_name": "妊婦健康診査受診票の交付",
+      "formal_name": "妊婦健康診査受診票の交付",
+      "summary": null,
+      "items": [
+        "母子健康手帳",
+        "前住所地の妊婦健康診査受診票"
+      ],
+      "notes": "予約制の場合があります。お問い合わせください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 280,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-029",
+      "category_id": "CAT05",
+      "short_name": "妊婦健康診査受診票の転出先での手続き",
+      "formal_name": "妊婦健康診査受診票の手続き（転出先）",
+      "summary": null,
+      "items": null,
+      "notes": "今までの自治体の妊婦健康診査受診票は使えなくなります。転出先の自治体で手続きしてください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 290,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-030",
+      "category_id": "CAT05",
+      "short_name": "赤ちゃん訪問の案内",
+      "formal_name": "こんにちは赤ちゃん訪問事業のご案内",
+      "summary": null,
+      "items": null,
+      "notes": "お子さんが生まれてから2か月頃までを目安に、保健師が訪問します。訪問の際は事前に連絡があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 300,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-031",
+      "category_id": "CAT05",
+      "short_name": "養育医療給付の相談・申請",
+      "formal_name": "養育医療給付の相談・申請",
+      "summary": null,
+      "items": null,
+      "notes": "未熟児で出産された方が対象です。必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 310,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-032",
+      "category_id": "CAT05",
+      "short_name": "別居監護の申立",
+      "formal_name": "児童手当の別居監護の申立",
+      "summary": null,
+      "items": null,
+      "notes": "同月中に同居になる場合は不要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 320,
+      "deleted": false
+    },
+    {
+      "proc_no": "子育て-033",
+      "category_id": "CAT05",
+      "short_name": "母子健康手帳への出生届出済証明",
+      "formal_name": "母子健康手帳への出生届出済証明",
+      "summary": null,
+      "items": [
+        "母子健康手帳"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 330,
+      "deleted": false
+    },
+    {
+      "proc_no": "介護-001",
+      "category_id": "CAT06",
+      "short_name": "介護保険に入る",
+      "formal_name": "介護保険の加入手続き",
+      "summary": null,
+      "items": null,
+      "notes": "保険証は後日郵送されます",
+      "deadline": "転入日から14日以内",
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "介護-002",
+      "category_id": "CAT06",
+      "short_name": "要介護認定の引継ぎ相談",
+      "formal_name": "要介護認定の相談（引継ぎ）",
+      "summary": null,
+      "items": [
+        "介護保険受給資格証明書（お持ちの方）"
+      ],
+      "notes": "期日を過ぎると引継ぎができません",
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "介護-003",
+      "category_id": "CAT06",
+      "short_name": "介護保険証の住所変更",
+      "formal_name": "介護保険証の住所変更",
+      "summary": null,
+      "items": [
+        "介護保険証",
+        "負担割合証（お持ちの方）"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "介護-004",
+      "category_id": "CAT06",
+      "short_name": "介護保険証の氏名変更",
+      "formal_name": "介護保険証の氏名変更",
+      "summary": null,
+      "items": [
+        "介護保険証",
+        "負担割合証（お持ちの方）"
+      ],
+      "notes": "保険証は後日郵送されます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "介護-005",
+      "category_id": "CAT06",
+      "short_name": "介護保険証を返す",
+      "formal_name": "介護保険証の返却",
+      "summary": null,
+      "items": [
+        "介護保険証"
+      ],
+      "notes": "転出先でも今までの自治体の介護保険証をそのまま使う場合（住所地特例）は、返却しないでください。おくやみの場合は、保険証を使用する手続きの終了後に返却してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "介護-006",
+      "category_id": "CAT06",
+      "short_name": "介護保険受給資格証明書の受取",
+      "formal_name": "介護保険受給資格証明書の受取",
+      "summary": null,
+      "items": [
+        "介護保険証"
+      ],
+      "notes": "転出先の市町村へ提出してください。住所を異動した日から14日を過ぎると、認定情報が引き継げなくなります。マイナンバーを利用することで、転出先で申請書への添付を省略できる場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-001",
+      "category_id": "CAT07",
+      "short_name": "各種手帳の住所変更",
+      "formal_name": "各種手帳の住所変更",
+      "summary": null,
+      "items": [
+        "身体障害者手帳",
+        "療育手帳",
+        "精神障害者保健福祉手帳など"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-002",
+      "category_id": "CAT07",
+      "short_name": "各種手帳の氏名変更",
+      "formal_name": "各種手帳の氏名変更",
+      "summary": null,
+      "items": [
+        "身体障害者手帳",
+        "療育手帳",
+        "精神障害者保健福祉手帳など"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-003",
+      "category_id": "CAT07",
+      "short_name": "障がい福祉サービスの案内",
+      "formal_name": "障がい福祉サービスのご案内",
+      "summary": null,
+      "items": null,
+      "notes": "特定医療費（指定難病）受給者証をお持ちの方が対象です。窓口で案内します",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-004",
+      "category_id": "CAT07",
+      "short_name": "自立支援医療受給者証の変更",
+      "formal_name": "自立支援医療受給者証の変更届",
+      "summary": null,
+      "items": [
+        "自立支援医療受給者証",
+        "マイナンバーの確認できる書類"
+      ],
+      "notes": "変更後の受給者証は後日郵送されます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-005",
+      "category_id": "CAT07",
+      "short_name": "自立支援医療受給者証を返す",
+      "formal_name": "自立支援医療受給者証の返還",
+      "summary": null,
+      "items": [
+        "自立支援医療受給者証"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": "ご遺族の方など",
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-006",
+      "category_id": "CAT07",
+      "short_name": "重度心身障がい者医療費助成の相談・申請",
+      "formal_name": "重度心身障がい者医療費助成の相談・申請",
+      "summary": null,
+      "items": [
+        "健康保険の資格がわかるもの",
+        "障害者手帳（身体・療育・精神）",
+        "前住所地の所得課税証明書",
+        "同意書（受付窓口でお渡しします）"
+      ],
+      "notes": "所得課税証明書が必要かどうかは自治体により異なります。認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-007",
+      "category_id": "CAT07",
+      "short_name": "重度心身障がい者医療費受給者証の住所変更",
+      "formal_name": "重度心身障害者医療費受給者証の住所変更",
+      "summary": null,
+      "items": [
+        "重度心身障害者医療費受給者証"
+      ],
+      "notes": "変更届の提出が必要です。同意書や認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-008",
+      "category_id": "CAT07",
+      "short_name": "重度心身障がい者医療費の受給資格の変更",
+      "formal_name": "重度心身障害者医療費受給者資格の変更",
+      "summary": null,
+      "items": [
+        "重度心身障害者医療費受給者証",
+        "健康保険の資格がわかるもの",
+        "同意書（受付窓口でお渡しします）"
+      ],
+      "notes": "認印が必要な場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-009",
+      "category_id": "CAT07",
+      "short_name": "重度心身障がい者医療費の受給資格の変更・喪失届",
+      "formal_name": "重度心身障がい者医療費の受給者資格変更届または喪失届",
+      "summary": null,
+      "items": [
+        "重度心身障害者医療費受給者証（交付されている方）"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-010",
+      "category_id": "CAT07",
+      "short_name": "重度心身障がい者医療費の受給資格の喪失届",
+      "formal_name": "重度心身障がい者医療費の受給者資格の喪失届",
+      "summary": null,
+      "items": [
+        "重度心身障害者医療費受給者証"
+      ],
+      "notes": null,
+      "deadline": "亡くなってから14日以内",
+      "who": "ご遺族か親族の方",
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-011",
+      "category_id": "CAT07",
+      "short_name": "各種手帳の返却と死亡の届出",
+      "formal_name": "各種手帳の返却と死亡の届出",
+      "summary": null,
+      "items": [
+        "身体障害者手帳",
+        "療育手帳",
+        "精神障害者保健福祉手帳"
+      ],
+      "notes": "確定申告等で手帳の情報を使う場合は、返却前に写しをとるなどして情報を保管してください",
+      "deadline": "速やかに行ってください",
+      "who": "ご遺族の方など",
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "proc_no": "障がい-012",
+      "category_id": "CAT07",
+      "short_name": "障がいに関する手当の受給資格の喪失届",
+      "formal_name": "障がいに関する手当の受給資格の喪失届",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "proc_no": "水道-001",
+      "category_id": "CAT08",
+      "short_name": "上下水道の使用開始申込み",
+      "formal_name": "上下水道の使用開始申込み",
+      "summary": null,
+      "items": null,
+      "notes": "電話またはインターネットでも手続きできます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "水道-002",
+      "category_id": "CAT08",
+      "short_name": "上下水道の使用中止届",
+      "formal_name": "上下水道の使用中止届",
+      "summary": null,
+      "items": null,
+      "notes": "電話またはインターネットでも手続きできます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "水道-003",
+      "category_id": "CAT08",
+      "short_name": "上下水道の使用名義変更",
+      "formal_name": "上下水道の使用名義変更",
+      "summary": null,
+      "items": null,
+      "notes": "電話でも手続きできます",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "環境-001",
+      "category_id": "CAT09",
+      "short_name": "犬の登録",
+      "formal_name": "犬の登録",
+      "summary": null,
+      "items": [
+        "鑑札（前の住所地で発行されたもの）",
+        "狂犬病予防注射済票"
+      ],
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "環境-002",
+      "category_id": "CAT09",
+      "short_name": "犬の飼い主の変更",
+      "formal_name": "犬の飼い主の変更手続き",
+      "summary": null,
+      "items": null,
+      "notes": null,
+      "deadline": "亡くなってから30日以内",
+      "who": "新たな飼い主、代理人",
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "環境-003",
+      "category_id": "CAT09",
+      "short_name": "粗大ごみの戸別収集の申込",
+      "formal_name": "粗大ごみの戸別収集の申し込み",
+      "summary": null,
+      "items": null,
+      "notes": "お住まいの地域により、ごみの出し方が異なります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "環境-004",
+      "category_id": "CAT09",
+      "short_name": "墓地への納骨の手続き",
+      "formal_name": "墓地・霊園への納骨の手続き",
+      "summary": null,
+      "items": [
+        "火葬許可証",
+        "使用許可証"
+      ],
+      "notes": "自治体が管理する墓地・霊園に納骨する場合の手続きです",
+      "deadline": "納骨日が決まり次第",
+      "who": "使用者、代理人",
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "環境-005",
+      "category_id": "CAT09",
+      "short_name": "墓地・霊園の使用許可の承継",
+      "formal_name": "墓地・霊園の使用許可の承継手続き",
+      "summary": null,
+      "items": [
+        "親族関係がわかる書類（戸籍謄本等）",
+        "住民票（市内居住の場合は省略できる場合があります）"
+      ],
+      "notes": "自治体が管理する墓地・霊園の使用許可を受けていた方が対象です",
+      "deadline": "事由発生後速やかに",
+      "who": "親族、祭祀を主宰する方",
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "住宅-001",
+      "category_id": "CAT10",
+      "short_name": "市営住宅の入居相談",
+      "formal_name": "市営住宅の入居相談",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "住宅-002",
+      "category_id": "CAT10",
+      "short_name": "市営住宅の同居手続き",
+      "formal_name": "市営住宅の同居手続き",
+      "summary": null,
+      "items": null,
+      "notes": "出生届出の際に窓口で申し出てください（出生の場合）",
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "住宅-003",
+      "category_id": "CAT10",
+      "short_name": "市営住宅の退去手続き",
+      "formal_name": "市営住宅の退去手続き",
+      "summary": null,
+      "items": null,
+      "notes": "入居者が増減する場合は、必ず届出が必要です",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "住宅-004",
+      "category_id": "CAT10",
+      "short_name": "市営住宅の入居承継（名義変更）",
+      "formal_name": "市営住宅の入居承継手続き（名義変更）",
+      "summary": null,
+      "items": [
+        "死亡を証する書面"
+      ],
+      "notes": "故人のみ入居の場合は退去届が必要です",
+      "deadline": "速やかに行ってください",
+      "who": "同居人、親族、代理人",
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "住宅-005",
+      "category_id": "CAT10",
+      "short_name": "市営住宅の同居者異動届",
+      "formal_name": "市営住宅の同居者異動届出",
+      "summary": null,
+      "items": [
+        "死亡を証する書面"
+      ],
+      "notes": null,
+      "deadline": "速やかに行ってください",
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "教育-001",
+      "category_id": "CAT11",
+      "short_name": "転校手続き",
+      "formal_name": "転校手続き（入学通知書の交付）",
+      "summary": null,
+      "items": [
+        "在学証明書",
+        "教科用図書給与証明書"
+      ],
+      "notes": "在学証明書などは前の学校（転出の場合は今まで通っていた学校）で受け取り、入学通知書と一緒に新しい学校へ提出してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "教育-002",
+      "category_id": "CAT11",
+      "short_name": "就学指定変更の手続き",
+      "formal_name": "就学指定変更の手続き",
+      "summary": null,
+      "items": null,
+      "notes": null,
+      "deadline": null,
+      "who": null,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "教育-003",
+      "category_id": "CAT11",
+      "short_name": "就学援助の相談・申請",
+      "formal_name": "就学援助の相談・申請",
+      "summary": null,
+      "items": null,
+      "notes": "学校から申請書を受け取り、必要事項を記入のうえ、通っている学校へ提出してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "教育-004",
+      "category_id": "CAT11",
+      "short_name": "就学援助の再申請",
+      "formal_name": "就学援助の再申請",
+      "summary": null,
+      "items": null,
+      "notes": "世帯構成が変わると再申請が必要な場合があります。必要なものは窓口で確認してください",
+      "deadline": null,
+      "who": null,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "教育-005",
+      "category_id": "CAT11",
+      "short_name": "退学の手続き",
+      "formal_name": "市立学校の退学手続き",
+      "summary": null,
+      "items": null,
+      "notes": "各学校に相談してください",
+      "deadline": "速やかに行ってください",
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "他-001",
+      "category_id": "CAT12",
+      "short_name": "火葬許可証を受け取る",
+      "formal_name": "火葬許可の申請・火葬許可証の受領",
+      "summary": null,
+      "items": null,
+      "notes": "申請書用紙は窓口でお渡しします。火葬許可証は火葬後にご遺族に返却されます。納骨の際に必要となりますので、大切に保管してください",
+      "deadline": null,
+      "who": "ご遺族の方など",
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "proc_no": "他-002",
+      "category_id": "CAT12",
+      "short_name": "相続人代表者を届け出る",
+      "formal_name": "相続人代表者指定届",
+      "summary": null,
+      "items": [
+        "相続人代表者の口座番号がわかるもの",
+        "委任状（代理人が手続きする場合）",
+        "相続人代表者となる方の本人確認書類のコピー（郵送で手続きする場合）"
+      ],
+      "notes": "国民健康保険、後期高齢者医療、介護保険、市・県民税などの徴収金や還付金の書類を受け取る方（相続人代表者）を届け出ます。相続人代表者は手続き上の代表者で、代表者だけに納税・納付義務や還付・給付の権利が承継されるわけではありません",
+      "deadline": "速やかに行ってください",
+      "who": "相続人代表者（相続人を代表して書類を受け取る方）、代理人",
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "proc_no": "他-003",
+      "category_id": "CAT12",
+      "short_name": "農地を相続したときの届出",
+      "formal_name": "農地の所有者届出",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口（農業委員会）で確認してください",
+      "deadline": "権利取得を知った日から10ヶ月以内",
+      "who": "農地を相続した方",
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "proc_no": "他-004",
+      "category_id": "CAT12",
+      "short_name": "森林を相続したときの届出",
+      "formal_name": "森林の土地の所有者届出",
+      "summary": null,
+      "items": [
+        "登記事項証明書その他の届出の原因を証明する書面",
+        "土地の位置を示す地図"
+      ],
+      "notes": null,
+      "deadline": "亡くなってから90日以内",
+      "who": "森林を相続した方、代理人",
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "proc_no": "他-005",
+      "category_id": "CAT12",
+      "short_name": "親権者に関する手続きの相談",
+      "formal_name": "親権者に関する手続きの相談",
+      "summary": null,
+      "items": null,
+      "notes": "家庭裁判所での手続きが必要です。市役所で証明書の取得が必要になる場合があります",
+      "deadline": null,
+      "who": null,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "proc_no": "税-010",
+      "category_id": "CAT04",
+      "short_name": "固定資産税の代表承継人の届出",
+      "formal_name": "固定資産税の代表承継人（共有代表者）の届出",
+      "summary": null,
+      "items": null,
+      "notes": "必要なものは窓口で確認してください。固定資産を共有していて、代表の方が亡くなった場合は、共有代表者の変更届が必要です",
+      "deadline": "亡くなってから3ヶ月以内",
+      "who": "相続人を代表して固定資産税の納税通知の受領・納税をする方、共有者",
+      "sort_no": 100,
+      "deleted": false
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "C0001",
+      "event_id": "EV01",
+      "proc_no": "住民-001",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0002",
+      "event_id": "EV01",
+      "proc_no": "住民-004",
+      "question": "マイナンバーカードをお持ちの方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0003",
+      "event_id": "EV01",
+      "proc_no": "住民-005",
+      "question": "マイナンバーカードに署名用電子証明書が付いていた方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0004",
+      "event_id": "EV01",
+      "proc_no": "住民-006",
+      "question": "印鑑登録が必要な方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0005",
+      "event_id": "EV01",
+      "proc_no": "国保-001",
+      "question": "国民健康保険に加入する方",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0006",
+      "event_id": "EV01",
+      "proc_no": "国保-001",
+      "question": "世帯に後期高齢者医療制度の加入者がいる方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0007",
+      "event_id": "EV01",
+      "proc_no": "国保-001",
+      "question": "転入日よりあとに勤務先の健康保険の資格が切れた方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0008",
+      "event_id": "EV01",
+      "proc_no": "国保-011",
+      "question": "転入日よりあとに勤務先の健康保険の資格が切れた方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0009",
+      "event_id": "EV01",
+      "proc_no": "国保-004",
+      "question": "75歳以上の方、または65歳以上で後期高齢者医療制度に加入している方",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0010",
+      "event_id": "EV01",
+      "proc_no": "国保-006",
+      "question": "後期高齢者医療制度に加入していて、県外から転入した方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0011",
+      "event_id": "EV01",
+      "proc_no": "国保-007",
+      "question": "各種認定証（病院での支払が一定金額までになる証明書）が必要な方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0012",
+      "event_id": "EV01",
+      "proc_no": "国保-010",
+      "question": "特定疾病療養受療証が新たに必要な方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0013",
+      "event_id": "EV01",
+      "proc_no": "国保-012",
+      "question": "年金を受給中の方",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0014",
+      "event_id": "EV01",
+      "proc_no": "介護-001",
+      "question": "65歳以上の方",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0015",
+      "event_id": "EV01",
+      "proc_no": "介護-002",
+      "question": "前の住所地で要介護認定を受けていた方",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0016",
+      "event_id": "EV01",
+      "proc_no": "障がい-001",
+      "question": "障がいの手帳をお持ちの方",
+      "is_base": false,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0017",
+      "event_id": "EV01",
+      "proc_no": "障がい-003",
+      "question": "特定医療費（指定難病）受給者証をお持ちの方",
+      "is_base": false,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0018",
+      "event_id": "EV01",
+      "proc_no": "障がい-004",
+      "question": "自立支援医療受給者証をお持ちの方",
+      "is_base": false,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0019",
+      "event_id": "EV01",
+      "proc_no": "障がい-006",
+      "question": "重度心身障がい者の医療費受給資格を持っていた方",
+      "is_base": false,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0020",
+      "event_id": "EV01",
+      "proc_no": "教育-001",
+      "question": "小学生・中学生のお子さんがいる方",
+      "is_base": false,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0021",
+      "event_id": "EV01",
+      "proc_no": "子育て-001",
+      "question": "児童手当を申請する方（0歳〜高校生世代のお子さんがいる方）",
+      "is_base": false,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0022",
+      "event_id": "EV01",
+      "proc_no": "子育て-005",
+      "question": "0歳〜高校生世代のお子さんがいる方",
+      "is_base": false,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0023",
+      "event_id": "EV01",
+      "proc_no": "子育て-010",
+      "question": "ひとり親家庭等に該当する方",
+      "is_base": false,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0024",
+      "event_id": "EV01",
+      "proc_no": "子育て-014",
+      "question": "ひとり親家庭等に該当する方",
+      "is_base": false,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0025",
+      "event_id": "EV01",
+      "proc_no": "子育て-018",
+      "question": "特別児童扶養手当を受給していた方",
+      "is_base": false,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0026",
+      "event_id": "EV01",
+      "proc_no": "子育て-022",
+      "question": "保育園に入園を希望する方",
+      "is_base": false,
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0027",
+      "event_id": "EV01",
+      "proc_no": "子育て-025",
+      "question": "放課後児童クラブ（児童館）の利用を希望する方",
+      "is_base": false,
+      "sort_no": 270,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0028",
+      "event_id": "EV01",
+      "proc_no": "子育て-027",
+      "question": "0歳〜就学前のお子さんがいる方",
+      "is_base": false,
+      "sort_no": 280,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0029",
+      "event_id": "EV01",
+      "proc_no": "子育て-028",
+      "question": "妊娠中の方",
+      "is_base": false,
+      "sort_no": 290,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0030",
+      "event_id": "EV01",
+      "proc_no": "税-001",
+      "question": "税・料等の口座振替を希望する方",
+      "is_base": false,
+      "sort_no": 300,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0031",
+      "event_id": "EV01",
+      "proc_no": "税-004",
+      "question": "海外から転入される方で、納税管理人を定めている方",
+      "is_base": false,
+      "sort_no": 310,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0032",
+      "event_id": "EV01",
+      "proc_no": "税-006",
+      "question": "原付バイク・小型特殊を所有している方",
+      "is_base": false,
+      "sort_no": 320,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0033",
+      "event_id": "EV01",
+      "proc_no": "水道-001",
+      "question": "上下水道を使用する方",
+      "is_base": false,
+      "sort_no": 330,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0034",
+      "event_id": "EV01",
+      "proc_no": "環境-001",
+      "question": "犬を飼っている方",
+      "is_base": false,
+      "sort_no": 340,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0035",
+      "event_id": "EV01",
+      "proc_no": "住宅-001",
+      "question": "市営住宅に入居を希望する方",
+      "is_base": false,
+      "sort_no": 350,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0036",
+      "event_id": "EV01",
+      "proc_no": "住宅-002",
+      "question": "市営住宅に同居する方",
+      "is_base": false,
+      "sort_no": 360,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0037",
+      "event_id": "EV02",
+      "proc_no": "住民-002",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0038",
+      "event_id": "EV02",
+      "proc_no": "住民-004",
+      "question": "マイナンバーカードをお持ちの方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0039",
+      "event_id": "EV02",
+      "proc_no": "住民-005",
+      "question": "マイナンバーカードに署名用電子証明書が付いていた方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0040",
+      "event_id": "EV02",
+      "proc_no": "国保-003",
+      "question": "国民健康保険に加入している方（74歳までの方）",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0041",
+      "event_id": "EV02",
+      "proc_no": "国保-008",
+      "question": "各種認定証をお持ちの方",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0042",
+      "event_id": "EV02",
+      "proc_no": "国保-004",
+      "question": "75歳以上の方、または65歳以上で後期高齢者医療制度に加入している方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0043",
+      "event_id": "EV02",
+      "proc_no": "国保-010",
+      "question": "特定疾病療養受療証をお持ちの方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0044",
+      "event_id": "EV02",
+      "proc_no": "国保-012",
+      "question": "年金を受給中の方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0045",
+      "event_id": "EV02",
+      "proc_no": "介護-003",
+      "question": "介護保険証をお持ちの方（65歳以上または要介護認定を受けている方）",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0046",
+      "event_id": "EV02",
+      "proc_no": "障がい-001",
+      "question": "障がいの手帳をお持ちの方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0047",
+      "event_id": "EV02",
+      "proc_no": "障がい-004",
+      "question": "自立支援医療受給者証をお持ちの方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0048",
+      "event_id": "EV02",
+      "proc_no": "障がい-007",
+      "question": "重度心身障がい者の医療費受給資格をお持ちの方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0049",
+      "event_id": "EV02",
+      "proc_no": "教育-001",
+      "question": "小学生・中学生のお子さんがいて、通学区域が変わる方",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0050",
+      "event_id": "EV02",
+      "proc_no": "教育-002",
+      "question": "小学生・中学生のお子さんがいて、転校せずに現在の学校に通い続ける方",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0051",
+      "event_id": "EV02",
+      "proc_no": "子育て-006",
+      "question": "子ども医療費受給者証をお持ちの方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0052",
+      "event_id": "EV02",
+      "proc_no": "子育て-011",
+      "question": "ひとり親家庭等に該当している方",
+      "is_base": false,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0053",
+      "event_id": "EV02",
+      "proc_no": "子育て-015",
+      "question": "ひとり親家庭等に該当している方",
+      "is_base": false,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0054",
+      "event_id": "EV02",
+      "proc_no": "子育て-019",
+      "question": "特別児童扶養手当を受給している方",
+      "is_base": false,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0055",
+      "event_id": "EV02",
+      "proc_no": "子育て-024",
+      "question": "保育園に入園しているお子さんがいる方",
+      "is_base": false,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0056",
+      "event_id": "EV02",
+      "proc_no": "子育て-032",
+      "question": "児童手当を受給していて、児童と異なる住所に住む方",
+      "is_base": false,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0057",
+      "event_id": "EV02",
+      "proc_no": "税-005",
+      "question": "税や料等の納付について相談される方",
+      "is_base": false,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0058",
+      "event_id": "EV02",
+      "proc_no": "水道-001",
+      "question": "上下水道を使用する方、または使用をやめる方",
+      "is_base": false,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0059",
+      "event_id": "EV02",
+      "proc_no": "水道-002",
+      "question": "上下水道を使用する方、または使用をやめる方",
+      "is_base": false,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0060",
+      "event_id": "EV02",
+      "proc_no": "住宅-003",
+      "question": "市営住宅を退去する方",
+      "is_base": false,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0061",
+      "event_id": "EV02",
+      "proc_no": "住宅-002",
+      "question": "市営住宅に同居する方",
+      "is_base": false,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0062",
+      "event_id": "EV02",
+      "proc_no": "環境-003",
+      "question": "粗大ごみの処分が必要な方",
+      "is_base": false,
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0063",
+      "event_id": "EV03",
+      "proc_no": "住民-003",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0064",
+      "event_id": "EV03",
+      "proc_no": "住民-004",
+      "question": "マイナンバーカードをお持ちの方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0065",
+      "event_id": "EV03",
+      "proc_no": "住民-015",
+      "question": "申請したマイナンバーカードを受け取っていない方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0066",
+      "event_id": "EV03",
+      "proc_no": "住民-011",
+      "question": "印鑑登録をしている方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0067",
+      "event_id": "EV03",
+      "proc_no": "国保-002",
+      "question": "国民健康保険に加入している方（74歳までの方）",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0068",
+      "event_id": "EV03",
+      "proc_no": "国保-023",
+      "question": "修学のために転出する方、または住所地特例に該当する施設に転出する方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0069",
+      "event_id": "EV03",
+      "proc_no": "国保-005",
+      "question": "75歳以上の方、または65歳以上で後期高齢者医療制度に加入している方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0070",
+      "event_id": "EV03",
+      "proc_no": "国保-006",
+      "question": "後期高齢者医療制度に加入していて、県外へ転出する方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0071",
+      "event_id": "EV03",
+      "proc_no": "国保-009",
+      "question": "各種認定証をお持ちの方",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0072",
+      "event_id": "EV03",
+      "proc_no": "国保-021",
+      "question": "海外へ出国する方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0073",
+      "event_id": "EV03",
+      "proc_no": "介護-005",
+      "question": "65歳以上の方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0074",
+      "event_id": "EV03",
+      "proc_no": "介護-006",
+      "question": "要介護認定を受けていた方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0075",
+      "event_id": "EV03",
+      "proc_no": "障がい-009",
+      "question": "重度心身障がい者の医療費受給資格をお持ちの方",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0076",
+      "event_id": "EV03",
+      "proc_no": "教育-001",
+      "question": "小学生・中学生のお子さんがいる方",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0077",
+      "event_id": "EV03",
+      "proc_no": "子育て-003",
+      "question": "児童手当を受給している方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0078",
+      "event_id": "EV03",
+      "proc_no": "子育て-008",
+      "question": "子ども医療費受給者証をお持ちの方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0079",
+      "event_id": "EV03",
+      "proc_no": "子育て-019",
+      "question": "特別児童扶養手当を受給している方",
+      "is_base": false,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0080",
+      "event_id": "EV03",
+      "proc_no": "子育て-023",
+      "question": "保育園に入園しているお子さんがいる方",
+      "is_base": false,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0081",
+      "event_id": "EV03",
+      "proc_no": "子育て-029",
+      "question": "妊娠中の方",
+      "is_base": false,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0082",
+      "event_id": "EV03",
+      "proc_no": "税-004",
+      "question": "市内に土地や家屋をお持ちの方",
+      "is_base": false,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0083",
+      "event_id": "EV03",
+      "proc_no": "税-004",
+      "question": "海外に転出される方",
+      "is_base": false,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0084",
+      "event_id": "EV03",
+      "proc_no": "税-005",
+      "question": "未納となっている税や料等のご相談がある方",
+      "is_base": false,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0085",
+      "event_id": "EV03",
+      "proc_no": "税-007",
+      "question": "原付バイク・小型特殊を所有している方",
+      "is_base": false,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0086",
+      "event_id": "EV03",
+      "proc_no": "税-009",
+      "question": "上記の各種制度を転出先で申請する方",
+      "is_base": false,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0087",
+      "event_id": "EV03",
+      "proc_no": "水道-002",
+      "question": "上下水道の使用をやめる方",
+      "is_base": false,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0088",
+      "event_id": "EV03",
+      "proc_no": "住宅-003",
+      "question": "市営住宅を退去する方",
+      "is_base": false,
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0089",
+      "event_id": "EV03",
+      "proc_no": "環境-003",
+      "question": "粗大ごみの処分が必要な方",
+      "is_base": false,
+      "sort_no": 270,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0090",
+      "event_id": "EV04",
+      "proc_no": "戸籍-001",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0091",
+      "event_id": "EV04",
+      "proc_no": "住民-007",
+      "question": "姓が変わる方で、マイナンバーカードをお持ちの方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0092",
+      "event_id": "EV04",
+      "proc_no": "住民-005",
+      "question": "姓が変わる方で、署名用電子証明書が付いていた方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0093",
+      "event_id": "EV04",
+      "proc_no": "住民-011",
+      "question": "姓が変わる方で、旧姓の印鑑で印鑑登録している方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0094",
+      "event_id": "EV04",
+      "proc_no": "住民-009",
+      "question": "同居中で、今まで生計が別になっていた方（住民票上、別世帯になっていた方）",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0095",
+      "event_id": "EV04",
+      "proc_no": "戸籍-005",
+      "question": "お子さんの戸籍についてのご相談がある方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0096",
+      "event_id": "EV04",
+      "proc_no": "国保-003",
+      "question": "国民健康保険に加入中で、姓など資格確認書の記載に変更がある方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0097",
+      "event_id": "EV04",
+      "proc_no": "国保-002",
+      "question": "国民健康保険から、配偶者の勤務先の健康保険の扶養に入る方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0098",
+      "event_id": "EV04",
+      "proc_no": "国保-001",
+      "question": "最近退職して、国民健康保険に加入する方",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0099",
+      "event_id": "EV04",
+      "proc_no": "国保-011",
+      "question": "最近退職して、国民健康保険に加入する方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0100",
+      "event_id": "EV04",
+      "proc_no": "国保-008",
+      "question": "姓が変わる方、または世帯構成に変更がある方で、各種認定証をお持ちの方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0101",
+      "event_id": "EV04",
+      "proc_no": "国保-013",
+      "question": "年金を受給している方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0102",
+      "event_id": "EV04",
+      "proc_no": "子育て-002",
+      "question": "児童手当を受給していて、受給者が変わる方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0103",
+      "event_id": "EV04",
+      "proc_no": "子育て-007",
+      "question": "子ども医療費受給者証をお持ちの方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0104",
+      "event_id": "EV04",
+      "proc_no": "子育て-012",
+      "question": "ひとり親家庭等に該当していた方",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0105",
+      "event_id": "EV04",
+      "proc_no": "子育て-016",
+      "question": "ひとり親家庭等に該当していた方",
+      "is_base": false,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0106",
+      "event_id": "EV04",
+      "proc_no": "子育て-005",
+      "question": "ひとり親家庭等に該当していた方",
+      "is_base": false,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0107",
+      "event_id": "EV04",
+      "proc_no": "子育て-020",
+      "question": "特別児童扶養手当の受給者が変わる方",
+      "is_base": false,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0108",
+      "event_id": "EV04",
+      "proc_no": "子育て-024",
+      "question": "保育園に入園しているお子さんがいる方",
+      "is_base": false,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0109",
+      "event_id": "EV04",
+      "proc_no": "教育-004",
+      "question": "就学援助を受けていて、世帯構成が変わる方",
+      "is_base": false,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0110",
+      "event_id": "EV04",
+      "proc_no": "介護-004",
+      "question": "姓が変わる方で介護保険証をお持ちの方（65歳以上または要介護認定を受けている方）",
+      "is_base": false,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0111",
+      "event_id": "EV04",
+      "proc_no": "障がい-002",
+      "question": "姓が変わる方で障がいの手帳をお持ちの方",
+      "is_base": false,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0112",
+      "event_id": "EV04",
+      "proc_no": "障がい-004",
+      "question": "姓、または健康保険や保険加入者が変わる方で、自立支援医療受給者証をお持ちの方",
+      "is_base": false,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0113",
+      "event_id": "EV04",
+      "proc_no": "障がい-008",
+      "question": "重度心身障がい者の医療費受給資格をお持ちの方",
+      "is_base": false,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0114",
+      "event_id": "EV04",
+      "proc_no": "水道-003",
+      "question": "上下水道の使用者名義が変わる方",
+      "is_base": false,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0115",
+      "event_id": "EV04",
+      "proc_no": "税-002",
+      "question": "税・料などの口座を変更する方",
+      "is_base": false,
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0116",
+      "event_id": "EV04",
+      "proc_no": "住宅-003",
+      "question": "市営住宅を退去する方",
+      "is_base": false,
+      "sort_no": 270,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0117",
+      "event_id": "EV04",
+      "proc_no": "住宅-002",
+      "question": "市営住宅に同居する方",
+      "is_base": false,
+      "sort_no": 280,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0118",
+      "event_id": "EV05",
+      "proc_no": "戸籍-002",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0119",
+      "event_id": "EV05",
+      "proc_no": "住民-007",
+      "question": "姓が変わる方で、マイナンバーカードをお持ちの方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0120",
+      "event_id": "EV05",
+      "proc_no": "住民-005",
+      "question": "姓が変わる方で、署名用電子証明書が付いていた方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0121",
+      "event_id": "EV05",
+      "proc_no": "住民-011",
+      "question": "姓が変わる方で、旧姓の印鑑で印鑑登録している方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0122",
+      "event_id": "EV05",
+      "proc_no": "住民-009",
+      "question": "前配偶者と同居中で、生計を別にしている方",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0123",
+      "event_id": "EV05",
+      "proc_no": "戸籍-006",
+      "question": "離婚後も婚姻中の姓を引き続き使用したい方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0124",
+      "event_id": "EV05",
+      "proc_no": "戸籍-005",
+      "question": "お子さんの戸籍についてのご相談がある方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0125",
+      "event_id": "EV05",
+      "proc_no": "国保-003",
+      "question": "国民健康保険に加入中で、姓など資格確認書の記載に変更がある方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0126",
+      "event_id": "EV05",
+      "proc_no": "国保-004",
+      "question": "姓が変わる方で、75歳以上の方または65歳以上で後期高齢者医療制度に加入している方",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0127",
+      "event_id": "EV05",
+      "proc_no": "国保-001",
+      "question": "前配偶者の勤務先の健康保険の扶養から外れて、国民健康保険に加入する方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0128",
+      "event_id": "EV05",
+      "proc_no": "国保-011",
+      "question": "前配偶者の勤務先の健康保険の扶養から外れて、国民健康保険に加入する方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0129",
+      "event_id": "EV05",
+      "proc_no": "国保-008",
+      "question": "姓が変わる方、または世帯構成に変更がある方で、各種認定証をお持ちの方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0130",
+      "event_id": "EV05",
+      "proc_no": "国保-013",
+      "question": "年金を受給している方",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0131",
+      "event_id": "EV05",
+      "proc_no": "子育て-002",
+      "question": "児童手当を受給していて、受給者が変わる方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0132",
+      "event_id": "EV05",
+      "proc_no": "子育て-007",
+      "question": "子ども医療費受給者証をお持ちで、主たる生計維持者が変わる方（0歳〜高校生世代）",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0133",
+      "event_id": "EV05",
+      "proc_no": "子育て-010",
+      "question": "ひとり親家庭等のご相談がある方",
+      "is_base": false,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0134",
+      "event_id": "EV05",
+      "proc_no": "子育て-014",
+      "question": "ひとり親家庭等のご相談がある方",
+      "is_base": false,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0135",
+      "event_id": "EV05",
+      "proc_no": "子育て-020",
+      "question": "特別児童扶養手当の受給者が変わる方",
+      "is_base": false,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0136",
+      "event_id": "EV05",
+      "proc_no": "子育て-022",
+      "question": "保育園に入園を希望する方",
+      "is_base": false,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0137",
+      "event_id": "EV05",
+      "proc_no": "子育て-024",
+      "question": "保育園に入園しているお子さんがいる方",
+      "is_base": false,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0138",
+      "event_id": "EV05",
+      "proc_no": "子育て-025",
+      "question": "放課後児童クラブ（児童館）の利用を希望する方",
+      "is_base": false,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0139",
+      "event_id": "EV05",
+      "proc_no": "教育-003",
+      "question": "小中学生のお子さんがいて、経済的な事情がある方",
+      "is_base": false,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0140",
+      "event_id": "EV05",
+      "proc_no": "介護-004",
+      "question": "姓が変わる方で介護保険証をお持ちの方（65歳以上または要介護認定を受けている方）",
+      "is_base": false,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0141",
+      "event_id": "EV05",
+      "proc_no": "障がい-002",
+      "question": "姓が変わる方で障がいの手帳をお持ちの方",
+      "is_base": false,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0142",
+      "event_id": "EV05",
+      "proc_no": "障がい-004",
+      "question": "姓、または健康保険や保険加入者が変わる方で、自立支援医療受給者証をお持ちの方",
+      "is_base": false,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0143",
+      "event_id": "EV05",
+      "proc_no": "障がい-008",
+      "question": "重度心身障がい者の医療費受給資格をお持ちで、主たる生計維持者が変わる方",
+      "is_base": false,
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0144",
+      "event_id": "EV05",
+      "proc_no": "水道-003",
+      "question": "上下水道の使用者名義が変わる方",
+      "is_base": false,
+      "sort_no": 270,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0145",
+      "event_id": "EV05",
+      "proc_no": "税-002",
+      "question": "税・料などの口座を変更する方",
+      "is_base": false,
+      "sort_no": 280,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0146",
+      "event_id": "EV05",
+      "proc_no": "住宅-003",
+      "question": "市営住宅を退去する方",
+      "is_base": false,
+      "sort_no": 290,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0147",
+      "event_id": "EV05",
+      "proc_no": "住宅-001",
+      "question": "市営住宅に入居・同居を希望する方",
+      "is_base": false,
+      "sort_no": 300,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0148",
+      "event_id": "EV06",
+      "proc_no": "戸籍-003",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0149",
+      "event_id": "EV06",
+      "proc_no": "住民-014",
+      "question": "出生届と同時にマイナンバーカードを申請する方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0150",
+      "event_id": "EV06",
+      "proc_no": "国保-022",
+      "question": "マイナ保険証を利用する方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0151",
+      "event_id": "EV06",
+      "proc_no": "国保-001",
+      "question": "お子さんが国民健康保険に加入する方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0152",
+      "event_id": "EV06",
+      "proc_no": "国保-014",
+      "question": "出産した方が国民健康保険の方",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0153",
+      "event_id": "EV06",
+      "proc_no": "国保-015",
+      "question": "出産費用について、出産育児一時金を申請する方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0154",
+      "event_id": "EV06",
+      "proc_no": "子育て-033",
+      "question": "母子健康手帳への出生届出済証明がほしい方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0155",
+      "event_id": "EV06",
+      "proc_no": "子育て-001",
+      "question": "児童手当を申請する方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0156",
+      "event_id": "EV06",
+      "proc_no": "子育て-005",
+      "question": "子ども医療費助成を申請する方",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0157",
+      "event_id": "EV06",
+      "proc_no": "子育て-010",
+      "question": "ひとり親家庭等に該当する方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0158",
+      "event_id": "EV06",
+      "proc_no": "子育て-014",
+      "question": "ひとり親家庭等に該当する方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0159",
+      "event_id": "EV06",
+      "proc_no": "子育て-030",
+      "question": "お子さんが生まれた方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0160",
+      "event_id": "EV06",
+      "proc_no": "子育て-022",
+      "question": "保育園に入園を希望する方",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0161",
+      "event_id": "EV06",
+      "proc_no": "子育て-031",
+      "question": "未熟児で出産された方",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0162",
+      "event_id": "EV06",
+      "proc_no": "住宅-002",
+      "question": "市営住宅に入居している方",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0163",
+      "event_id": "EV07",
+      "proc_no": "戸籍-004",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0164",
+      "event_id": "EV07",
+      "proc_no": "他-001",
+      "question": "葬儀・火葬を行う方",
+      "is_base": false,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0165",
+      "event_id": "EV07",
+      "proc_no": "住民-010",
+      "question": "亡くなった方の住民票（除票）がほしい方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0166",
+      "event_id": "EV07",
+      "proc_no": "戸籍-007",
+      "question": "亡くなった方の戸籍証明がほしい方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0167",
+      "event_id": "EV07",
+      "proc_no": "住民-011",
+      "question": "亡くなった方が印鑑登録をしていた方",
+      "is_base": false,
+      "sort_no": 50,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0168",
+      "event_id": "EV07",
+      "proc_no": "住民-012",
+      "question": "亡くなった方がマイナンバーカードを持っていた方",
+      "is_base": false,
+      "sort_no": 60,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0169",
+      "event_id": "EV07",
+      "proc_no": "住民-013",
+      "question": "亡くなった方が外国人だった方",
+      "is_base": false,
+      "sort_no": 70,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0170",
+      "event_id": "EV07",
+      "proc_no": "他-002",
+      "question": "亡くなった方が国民健康保険・後期高齢者医療制度・介護保険に加入していた方",
+      "is_base": false,
+      "sort_no": 80,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0171",
+      "event_id": "EV07",
+      "proc_no": "国保-002",
+      "question": "亡くなった方が国民健康保険に加入していた方",
+      "is_base": false,
+      "sort_no": 90,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0172",
+      "event_id": "EV07",
+      "proc_no": "国保-016",
+      "question": "亡くなった方が国民健康保険または後期高齢者医療制度に加入していて、高額な医療費の支払いをしていた方",
+      "is_base": false,
+      "sort_no": 100,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0173",
+      "event_id": "EV07",
+      "proc_no": "国保-005",
+      "question": "亡くなった方が後期高齢者医療制度に加入していた方",
+      "is_base": false,
+      "sort_no": 110,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0174",
+      "event_id": "EV07",
+      "proc_no": "国保-017",
+      "question": "葬祭を行った方",
+      "is_base": false,
+      "sort_no": 120,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0175",
+      "event_id": "EV07",
+      "proc_no": "国保-018",
+      "question": "亡くなった方が国民年金に加入していた方",
+      "is_base": false,
+      "sort_no": 130,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0176",
+      "event_id": "EV07",
+      "proc_no": "国保-019",
+      "question": "亡くなった方が年金を受給していた方",
+      "is_base": false,
+      "sort_no": 140,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0177",
+      "event_id": "EV07",
+      "proc_no": "介護-005",
+      "question": "亡くなった方が65歳以上の方",
+      "is_base": false,
+      "sort_no": 150,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0178",
+      "event_id": "EV07",
+      "proc_no": "障がい-011",
+      "question": "亡くなった方が障がいの手帳を持っていた方",
+      "is_base": false,
+      "sort_no": 160,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0179",
+      "event_id": "EV07",
+      "proc_no": "障がい-012",
+      "question": "亡くなった方が障がいに関する手当を受けていた方",
+      "is_base": false,
+      "sort_no": 170,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0180",
+      "event_id": "EV07",
+      "proc_no": "障がい-010",
+      "question": "亡くなった方が重度心身障がい者の医療費受給資格を持っていた方",
+      "is_base": false,
+      "sort_no": 180,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0181",
+      "event_id": "EV07",
+      "proc_no": "障がい-005",
+      "question": "亡くなった方が自立支援医療受給者証を持っていた方",
+      "is_base": false,
+      "sort_no": 190,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0182",
+      "event_id": "EV07",
+      "proc_no": "子育て-004",
+      "question": "亡くなった方が児童手当を受給していた方",
+      "is_base": false,
+      "sort_no": 200,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0183",
+      "event_id": "EV07",
+      "proc_no": "子育て-004",
+      "question": "お子さんが亡くなった方",
+      "is_base": false,
+      "sort_no": 210,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0184",
+      "event_id": "EV07",
+      "proc_no": "子育て-013",
+      "question": "亡くなった方が児童扶養手当を受給していた方",
+      "is_base": false,
+      "sort_no": 220,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0185",
+      "event_id": "EV07",
+      "proc_no": "子育て-013",
+      "question": "お子さんが亡くなった方",
+      "is_base": false,
+      "sort_no": 230,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0186",
+      "event_id": "EV07",
+      "proc_no": "子育て-021",
+      "question": "亡くなった方が特別児童扶養手当を受給していた方",
+      "is_base": false,
+      "sort_no": 240,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0187",
+      "event_id": "EV07",
+      "proc_no": "子育て-021",
+      "question": "お子さんが亡くなった方",
+      "is_base": false,
+      "sort_no": 250,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0188",
+      "event_id": "EV07",
+      "proc_no": "子育て-009",
+      "question": "亡くなった方が子ども医療の医療費受給資格を持っていた方",
+      "is_base": false,
+      "sort_no": 260,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0189",
+      "event_id": "EV07",
+      "proc_no": "子育て-017",
+      "question": "亡くなった方がひとり親家庭等医療の医療費受給資格を持っていた方",
+      "is_base": false,
+      "sort_no": 270,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0190",
+      "event_id": "EV07",
+      "proc_no": "子育て-017",
+      "question": "お子さんが亡くなった方",
+      "is_base": false,
+      "sort_no": 280,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0191",
+      "event_id": "EV07",
+      "proc_no": "子育て-023",
+      "question": "お子さんが保育園・認定こども園に通っていた方",
+      "is_base": false,
+      "sort_no": 290,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0192",
+      "event_id": "EV07",
+      "proc_no": "子育て-026",
+      "question": "お子さんが放課後児童クラブ（児童館）に通っていた方",
+      "is_base": false,
+      "sort_no": 300,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0193",
+      "event_id": "EV07",
+      "proc_no": "教育-005",
+      "question": "お子さんが市立学校に通っていた方",
+      "is_base": false,
+      "sort_no": 310,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0194",
+      "event_id": "EV07",
+      "proc_no": "税-008",
+      "question": "亡くなった方が原付バイク・小型特殊車両を所有していた方",
+      "is_base": false,
+      "sort_no": 320,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0195",
+      "event_id": "EV07",
+      "proc_no": "税-003",
+      "question": "亡くなった方が税・料などを口座振替で納めていた方",
+      "is_base": false,
+      "sort_no": 330,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0196",
+      "event_id": "EV07",
+      "proc_no": "税-005",
+      "question": "亡くなった方に、市に納める税金・保険料などの未納がある場合",
+      "is_base": false,
+      "sort_no": 340,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0197",
+      "event_id": "EV07",
+      "proc_no": "水道-002",
+      "question": "亡くなった方が上下水道を使用していた方",
+      "is_base": false,
+      "sort_no": 350,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0198",
+      "event_id": "EV07",
+      "proc_no": "水道-003",
+      "question": "上下水道の使用者名義を変更する方",
+      "is_base": false,
+      "sort_no": 360,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0199",
+      "event_id": "EV07",
+      "proc_no": "住宅-004",
+      "question": "市営住宅を亡くなった方の名義で借りていた方",
+      "is_base": false,
+      "sort_no": 370,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0200",
+      "event_id": "EV07",
+      "proc_no": "住宅-005",
+      "question": "亡くなった方が市営住宅に同居していた方",
+      "is_base": false,
+      "sort_no": 380,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0201",
+      "event_id": "EV07",
+      "proc_no": "環境-002",
+      "question": "亡くなった方が犬を飼っていた方",
+      "is_base": false,
+      "sort_no": 390,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0202",
+      "event_id": "EV07",
+      "proc_no": "環境-004",
+      "question": "市が管理する墓地・霊園に納骨を希望する方",
+      "is_base": false,
+      "sort_no": 400,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0203",
+      "event_id": "EV07",
+      "proc_no": "環境-005",
+      "question": "市が管理する墓地・霊園の使用許可を受けていた方",
+      "is_base": false,
+      "sort_no": 410,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0204",
+      "event_id": "EV07",
+      "proc_no": "住民-008",
+      "question": "世帯主が亡くなり、残る世帯員が二人以上の場合",
+      "is_base": false,
+      "sort_no": 420,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0205",
+      "event_id": "EV07",
+      "proc_no": "国保-001",
+      "question": "健康保険の扶養から外れて、国民健康保険に加入する方（ご家族）",
+      "is_base": false,
+      "sort_no": 430,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0206",
+      "event_id": "EV07",
+      "proc_no": "国保-011",
+      "question": "健康保険の扶養から外れて、国民健康保険に加入する方（ご家族）",
+      "is_base": false,
+      "sort_no": 440,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0207",
+      "event_id": "EV07",
+      "proc_no": "国保-003",
+      "question": "国民健康保険に加入していて、世帯主が変わる方",
+      "is_base": false,
+      "sort_no": 450,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0208",
+      "event_id": "EV07",
+      "proc_no": "国保-020",
+      "question": "亡くなった方のご家族で、受けられる年金給付があるか確認したい方",
+      "is_base": false,
+      "sort_no": 460,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0209",
+      "event_id": "EV07",
+      "proc_no": "他-005",
+      "question": "親権者が亡くなり、他に親権者がいない方",
+      "is_base": false,
+      "sort_no": 470,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0210",
+      "event_id": "EV07",
+      "proc_no": "子育て-005",
+      "question": "お子さんが医療費の助成を受けていて、保護者が亡くなった方",
+      "is_base": false,
+      "sort_no": 480,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0211",
+      "event_id": "EV07",
+      "proc_no": "子育て-014",
+      "question": "お子さんが医療費の助成を受けていて、保護者が亡くなった方",
+      "is_base": false,
+      "sort_no": 490,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0212",
+      "event_id": "EV07",
+      "proc_no": "障がい-006",
+      "question": "お子さんが医療費の助成を受けていて、保護者が亡くなった方",
+      "is_base": false,
+      "sort_no": 500,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0213",
+      "event_id": "EV07",
+      "proc_no": "子育て-001",
+      "question": "18歳以下のお子さんがいる方",
+      "is_base": false,
+      "sort_no": 510,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0214",
+      "event_id": "EV07",
+      "proc_no": "子育て-010",
+      "question": "18歳以下のお子さんがいる方",
+      "is_base": false,
+      "sort_no": 520,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0215",
+      "event_id": "EV07",
+      "proc_no": "子育て-022",
+      "question": "保育園・認定こども園に入園を希望する方",
+      "is_base": false,
+      "sort_no": 530,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0216",
+      "event_id": "EV07",
+      "proc_no": "教育-003",
+      "question": "市立学校に通うお子さんがいて、経済的な事情がある方",
+      "is_base": false,
+      "sort_no": 540,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0217",
+      "event_id": "EV07",
+      "proc_no": "税-010",
+      "question": "亡くなった方が市内に土地・家屋などの固定資産を所有していた方",
+      "is_base": false,
+      "sort_no": 550,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0218",
+      "event_id": "EV07",
+      "proc_no": "税-010",
+      "question": "亡くなった方が固定資産を共有していた方",
+      "is_base": false,
+      "sort_no": 560,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0219",
+      "event_id": "EV07",
+      "proc_no": "他-003",
+      "question": "農地を相続する方",
+      "is_base": false,
+      "sort_no": 570,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0220",
+      "event_id": "EV07",
+      "proc_no": "他-004",
+      "question": "森林を相続する方",
+      "is_base": false,
+      "sort_no": 580,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0221",
+      "event_id": "EV08",
+      "proc_no": "戸籍-004",
+      "question": null,
+      "is_base": true,
+      "sort_no": 10,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0222",
+      "event_id": "EV08",
+      "proc_no": "他-001",
+      "question": null,
+      "is_base": true,
+      "sort_no": 20,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0223",
+      "event_id": "EV08",
+      "proc_no": "住民-010",
+      "question": "市役所以外の手続きに、亡くなった方の住民票（除票）が必要な方",
+      "is_base": false,
+      "sort_no": 30,
+      "deleted": false
+    },
+    {
+      "condition_id": "C0224",
+      "event_id": "EV08",
+      "proc_no": "戸籍-007",
+      "question": "市役所以外の手続きに、亡くなった方の戸籍証明が必要な方",
+      "is_base": false,
+      "sort_no": 40,
+      "deleted": false
+    }
+  ]
+}
