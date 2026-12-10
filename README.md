@@ -36,14 +36,6 @@
 - データベースは `src/data/madoguchi.db`（SQLite。消すと次の初期化で作り直せます。本番向けに PostgreSQL へ差し替える作りにもなっています）
 - 業務マスタの初期値は `src/work_tasks_seed.csv`（150件）。管理画面で足したり無効にしたりできます
 
-## 中身
-
-- `src/server.py`: Webサーバー（Python 標準ライブラリだけ）
-- `src/core.py`: 中核（状態と流れの判断。自動呼び出し、前提の判定、波及処理、業務の区間の記録）
-- `src/db.py`: データ層（SQLite / PostgreSQL の差し替え）
-- `src/static/`: 画面（HTML・CSS・JavaScript）
-- `tests/test_core.py`: 中核の自動テスト（`python3 tests/test_core.py`）
-
 ## 注意
 
 - これは試作・検証中のアプリです。実際の窓口業務に使う場合は、各自治体の判断と責任でお願いします
