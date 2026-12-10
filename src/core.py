@@ -379,14 +379,22 @@ def _close_open_segment(db, order_id, at=None):
     db.run("UPDATE work_segments SET ended_at=? WHERE order_id=? AND ended_at IS NULL", (t, order_id))
 
 
+def _require_active_work_task(db, task_id):
+    row = db.one("SELECT id, name, enabled FROM work_tasks WHERE id=?", (task_id,))
+    if not row:
+        raise ValueError("指定された業務が見つかりません")
+    if row["enabled"] == 0:
+        raise ValueError("この業務は無効化されているため切り替えられません。×ボタンでリストから外してください")
+    return row
+
+
 def _open_segment(db, order_id, task_id="", at=None):
     t = at or now_iso()
-    _close_open_segment(db, order_id, t)
     t_id, t_name = "", "未設定"
     if task_id:
-        row = db.one("SELECT id, name FROM work_tasks WHERE id=? AND enabled=1", (task_id,))
-        if row:
-            t_id, t_name = row["id"], row["name"]
+        row = _require_active_work_task(db, task_id)
+        t_id, t_name = row["id"], row["name"]
+    _close_open_segment(db, order_id, t)
     db.run("INSERT INTO work_segments(order_id, task_id, task_name, started_at, ended_at) VALUES(?,?,?,?,NULL)",
            (order_id, t_id, t_name, t))
     return t_id, t_name
@@ -414,8 +422,8 @@ def add_order_task(db, order_id, task_id="", switch_now=False):
             raise ValueError("対応中の手続きだけ業務を追加できます")
         items = _get_order_tasks(db, order_id)
         if task_id:
-            row = db.one("SELECT id, name FROM work_tasks WHERE id=? AND enabled=1", (task_id,))
-            if row and not any(x.get("task_id") == row["id"] for x in items):
+            row = _require_active_work_task(db, task_id)
+            if not any(x.get("task_id") == row["id"] for x in items):
                 items.append({"task_id": row["id"], "task_name": row["name"]})
                 _set_order_tasks(db, order_id, items)
         if switch_now:
@@ -446,10 +454,20 @@ def start_order(db, order_id, task_id="", task_ids=None):
             ids = [x for x in (task_ids or []) if x]
             if not ids and task_id:
                 ids = [task_id]
+            if not ids and o["procedure_id"] != "DIRECT":
+                auto_row = db.one("SELECT id FROM work_tasks WHERE procedure_id=? AND enabled=1", (o["procedure_id"],))
+                if auto_row:
+                    ids = [auto_row["id"]]
+                else:
+                    _close_open_segment(db, order_id, ts)
+                    _set_order_tasks(db, order_id, [{"task_id": o["procedure_id"], "task_name": o["procedure_name"]}])
+                    db.run("INSERT INTO work_segments(order_id, task_id, task_name, started_at, ended_at) VALUES(?,?,?,?,NULL)",
+                           (order_id, o["procedure_id"], o["procedure_name"], ts))
+                    return
             items = []
             for tid in ids:
-                row = db.one("SELECT id, name FROM work_tasks WHERE id=? AND enabled=1", (tid,))
-                if row and not any(x["task_id"] == row["id"] for x in items):
+                row = _require_active_work_task(db, tid)
+                if not any(x["task_id"] == row["id"] for x in items):
                     items.append({"task_id": row["id"], "task_name": row["name"]})
             _set_order_tasks(db, order_id, items)
             _open_segment(db, order_id, items[0]["task_id"] if items else "", at=ts)
@@ -638,10 +656,10 @@ def manual_fix(db, order_id, new_status):
 def suspend_seat(db, dept_id, counter_type, seat_no, suspend=True):
     if suspend:
         busy = db.one(
-            "SELECT COUNT(*) AS c FROM orders WHERE dept_id=? AND counter_type=? AND seat_no=? AND status='対応中'",
+            "SELECT COUNT(*) AS c FROM orders WHERE dept_id=? AND counter_type=? AND seat_no=? AND status IN ('呼び出し中', '対応中')",
             (dept_id, counter_type, seat_no))
         if busy["c"] > 0:
-            raise ValueError("対応中の席は休止できません。対応が終わってから休止してください")
+            raise ValueError("呼び出し中または対応中の席は休止できません。不在にするか対応が終わってから休止してください")
     date = today_str()
     db.run("INSERT INTO seat_states(dept_id, counter_type, date, seat_no, status) VALUES(?,?,?,?,?)"
            " ON CONFLICT(dept_id, counter_type, date, seat_no) DO UPDATE SET status=excluded.status",
@@ -833,7 +851,7 @@ def full_state(db):
         seats[key] = seats_for_active(db, c["dept_id"], c["counter_type"])
     waiting_by_dept = {}
     for o in orders:
-        if o["status"] in ("待機中", "保留"):
+        if o["status"] == "待機中":
             waiting_by_dept.setdefault(o["dept_id"], set()).add(o["visit_id"])
     waiting_counts = {k: len(v) for k, v in waiting_by_dept.items()}
     calls = [o for o in orders if o["status"] in ("呼び出し中", "対応中")]
@@ -1284,12 +1302,14 @@ def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
     dept_live_active_cnt = {}
     dept_live_wait_visitors = {}
     dept_live_active_visitors = {}
+    dept_live_waits = {}
     rt_proc_groups = {}
     for o in live_orders:
         d = o["dept_id"]
         if o["status"] in ("待機中", "呼び出し中"):
             dept_live_wait_cnt[d] = dept_live_wait_cnt.get(d, 0) + 1
             dept_live_wait_visitors.setdefault(d, set()).add(o["visit_id"])
+            dept_live_waits.setdefault(d, []).append(_elapsed_min(now_dt, o["created_at"]))
         else:
             dept_live_active_cnt[d] = dept_live_active_cnt.get(d, 0) + 1
             dept_live_active_visitors.setdefault(d, set()).add(o["visit_id"])
@@ -1327,7 +1347,7 @@ def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
         tb = sum(x["back_min"] for x in lst)
         v_all = dept_visitors_all.get(dept_id, set())
         v_open = dept_visitors_open.get(dept_id, set())
-        lw = dept_all_waits.get(dept_id, [])
+        lw = dept_live_waits.get(dept_id, [])
         by_dept.append({
             "dept_id": dept_id,
             "count": len(lst),
@@ -1343,14 +1363,14 @@ def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
             "active_now": dept_live_active_cnt.get(dept_id, 0),
             "waiting_visitors": len(dept_live_wait_visitors.get(dept_id, set())),
             "active_visitors": len(dept_live_active_visitors.get(dept_id, set())),
-            "current_avg_wait": round(sum(lw) / len(lw), 1) if lw else 0.0,
-            "current_max_wait": round(max(lw), 1) if lw else 0.0,
+            "current_avg_wait": round(sum(lw) / len(lw), 1) if lw else None,
+            "current_max_wait": round(max(lw), 1) if lw else None,
         })
     by_dept.sort(key=lambda x: (x["waiting_now"] + x["active_now"], x["total_minutes"]), reverse=True)
 
     realtime_procedures = []
     for (dept_id, pname), lst in rt_proc_groups.items():
-        waits = proc_all_waits.get((dept_id, pname), [])
+        waits = [_elapsed_min(now_dt, o["created_at"]) for o in lst if o["status"] in ("待機中", "呼び出し中")]
         actives = [_elapsed_min(now_dt, live_start_map[o["id"]]) for o in lst if o["status"] in ("対応中", "裏作業中") and o["id"] in live_start_map]
         w_cnt = sum(1 for o in lst if o["status"] in ("待機中", "呼び出し中"))
         a_cnt = sum(1 for o in lst if o["status"] in ("対応中", "裏作業中"))
@@ -1359,11 +1379,11 @@ def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
             "procedure_name": pname,
             "waiting_count": w_cnt,
             "active_count": a_cnt,
-            "current_avg_wait": round(sum(waits) / len(waits), 1) if waits else 0.0,
-            "current_max_wait": round(max(waits), 1) if waits else 0.0,
-            "current_max_active": round(max(actives), 1) if actives else 0.0,
+            "current_avg_wait": round(sum(waits) / len(waits), 1) if waits else None,
+            "current_max_wait": round(max(waits), 1) if waits else None,
+            "current_max_active": round(max(actives), 1) if actives else None,
         })
-    realtime_procedures.sort(key=lambda x: max(x["current_max_wait"], x["current_max_active"]), reverse=True)
+    realtime_procedures.sort(key=lambda x: max(x["current_max_wait"] or 0, x["current_max_active"] or 0), reverse=True)
 
     bh_dash_band = get_business_hours(db)
     dyn_bands = dynamic_bands(bh_dash_band["start_min"], bh_dash_band["end_min"])

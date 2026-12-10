@@ -1,4 +1,4 @@
-// 窓口フロー デモ画面（UI定義書の画面構成・文言に沿う）
+// 窓口フロー画面（UI定義書の画面構成・文言に沿う）
 const $ = (s, el=document) => el.querySelector(s);
 const main = $("#main");
 let state = null, masters = null;
@@ -8,7 +8,14 @@ let role = JSON.parse(localStorage.getItem("fd_role") || "null");
   if(q.get("role")){ role = {kind: q.get("role"), dept: q.get("dept") || undefined}; localStorage.setItem("fd_role", JSON.stringify(role)); }
 }
 const DEV_AUTO_ADMIN = false; // 安全のため正本では合言葉ログイン必須
-let ui = { proxy:false, selVisit:null, selChecked:new Set(), selTab:null, selVisitId:null, selCat:"すべて", selQuery:"", winCounter:null, adminTab:"cal", calSub:"weekly", calDept:"市民課", calCounter:"手続き用窓口", calView:"month", calDate:new Date().toLocaleDateString("sv-SE"), calViewDept:"すべて", ovBand:"9:00", ovAvail:"1", ovSeats:1, counterDept:null, pmQuery:"", pmDept:"すべて", secDept:"市民課", prDept:"すべて", prCat:"すべて", prMode:"list", prEdit:null, token:"", csvResult:null, preTask:{}, preTasks:{} };
+function loadPreTasks(){
+  try { return JSON.parse(localStorage.getItem("madoguchi_preTasks") || "{}") || {}; }
+  catch { return {}; }
+}
+function savePreTasks(){
+  try { localStorage.setItem("madoguchi_preTasks", JSON.stringify(ui.preTasks)); } catch {}
+}
+let ui = { proxy:false, selVisit:null, selChecked:new Set(), selTab:null, selVisitId:null, selCat:"すべて", selQuery:"", winCounter:null, adminTab:"cal", calSub:"weekly", calDept:"市民課", calCounter:"手続き用窓口", calView:"month", calDate:new Date().toLocaleDateString("sv-SE"), calViewDept:"すべて", ovBand:"9:00", ovAvail:"1", ovSeats:1, counterDept:null, pmQuery:"", pmDept:"すべて", secDept:"市民課", prDept:"すべて", prCat:"すべて", prMode:"list", prEdit:null, token:"", csvResult:null, preTask:{}, preTasks:loadPreTasks() };
 const deptName = id => masters?.departments?.find(d => d.id === id)?.name || id;
 const cmpCounter = (a, b) => {
   const order = ["総合", "証明", "手続"];
@@ -52,7 +59,7 @@ const counterTabClass = (dept, ct, orders) => {
 function renderStatusTable(list, myDept, title, allowAllFix=false){
   return `<h3>${esc(title)}</h3><table><tr><th>番号</th><th>手続き</th><th>課・窓口</th><th>状態</th><th>経過</th><th>操作</th></tr>` +
     (list.length ? list.map(o=>`<tr><td>${o.number}</td><td>${esc(o.procedure_name)}</td><td>${esc(deptName(o.dept_id))}／${counterBadge(o.counter_type)}</td><td>${badge(o.status)}${o.prereq_reason?`<div class="text-danger" style="margin-top:2px">${esc(o.prereq_reason)}</div>`:""}</td><td>${waitBadge(o) || '<span class="muted">―</span>'}</td>
-    <td>${(allowAllFix || o.dept_id===myDept)?`<button class="btn-text" data-fix="${o.id}" data-cur="${esc(o.status)}" data-num="${o.number}" data-proc="${esc(o.procedure_name)}">状態を手動で直す</button>`:""}</td></tr>`).join("") : `<tr><td colspan="6" class="muted">該当する手続きはありません</td></tr>`) + `</table>`;
+    <td>${(allowAllFix || o.dept_id===myDept)?`<button class="btn-text nowrap" data-fix="${o.id}" data-cur="${esc(o.status)}" data-num="${o.number}" data-proc="${esc(o.procedure_name)}">状態を手動で直す</button>`:""}</td></tr>`).join("") : `<tr><td colspan="6" class="muted">該当する手続きはありません</td></tr>`) + `</table>`;
 }
 function bindManualFix(container){
   container.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{
@@ -192,7 +199,7 @@ function openTaskPicker(o, mode="start"){
       else if(mode === "preselect"){
         if(tid){
           const cur = ui.preTasks[o.id] || [];
-          if(!cur.includes(tid)) ui.preTasks[o.id] = [...cur, tid];
+          if(!cur.includes(tid)){ ui.preTasks[o.id] = [...cur, tid]; savePreTasks(); }
         }
         renderWindow();
       }
@@ -372,6 +379,8 @@ function renderSelection(targetEl=main, showHeading=true){
   const waiting = visits.filter(v=>selOrderOf(v).status==="待機中");
   let html = showHeading ? `<div class="row" style="justify-content:space-between;align-items:center"><h2>総合窓口（選定）</h2>${role?.backDept?`<button class="btn-sub" id="back-to-window">${esc(deptName(role.backDept))}の窓口へ戻る</button>`:""}</div>` : "";
   if(showHeading) html += closeBannerHtml(state?.close_summary);
+  const holds = state.visits.filter(v=>v.status!=="取り消し").flatMap(v=>v.orders.map(o=>({...o, number:v.number}))).filter(o=>o.status==="保留");
+  if(holds.length) html += `<div class="notice notice-error">前提の確認待ちが ${holds.length}件あります: ` + holds.map(o=>`${o.number} 番「${esc(o.procedure_name)}」${o.prereq_reason?`（${esc(o.prereq_reason)}）`:""} <button class="btn-sub" data-hold-go="${o.id}">続ける</button> <button class="btn-sub" data-hold-cancel="${o.id}">取り消す</button>`).join(" ／ ") + `</div>`;
   let curEv = null, evIds = [], baseMap = new Set(), targetEvs = new Set(), preMap = {};
   const procById = id => masters.procedures.find(p=>p.id===id);
   const buildProcList = () => {
@@ -452,7 +461,7 @@ function renderSelection(targetEl=main, showHeading=true){
     ui.selVisitId = null;
     html += `<div class="notice notice-info">いま選定中の人はいません</div>`;
   }
-  const waitingHtml = `<h3>待っている人</h3>` + (waiting.length ? waiting.map(v=>{ const so = selOrderOf(v); return `<div class="card ${waitCardClass([so])}"><strong>${v.number} 番</strong> ${badge("待機中")} ${waitBadge(so)} <span class="muted">${v.purposes.map(esc).join("、")}</span> <button class="btn-sub" data-cancelvisit="${v.id}">訪問を取り消す</button></div>`; }).join("") : `<p>いま待っている人はいません</p>`);
+  const waitingHtml = `<h3>待っている人</h3>` + (waiting.length ? waiting.map(v=>{ const so = selOrderOf(v); return `<div class="card ${waitCardClass([so])}"><strong>${v.number} 番</strong> ${badge("待機中")} ${waitBadge(so)} <span class="muted">${v.purposes.map(esc).join("、")}</span> <button class="btn-sub" data-cancelvisit="${v.id}">訪問を取り消す</button></div>`; }).join("") : (holds.length > 0 ? `<p class="muted">通常の待機者はいません（上の「前提の確認待ち」をご確認ください）</p>` : `<p>いま待っている人はいません</p>`));
   const inProgress = state.visits.filter(v => v.status === "進行中" && selOrderOf(v)?.status === "対応済み");
   const inProgressHtml = `<h3>各課へ依頼済みの訪問（進行中・操作）</h3>` + (inProgress.length ? inProgress.map(v => {
     const remCnt = v.orders.filter(o => !["対応済み","処理キャンセル"].includes(o.status)).length;
@@ -464,7 +473,7 @@ function renderSelection(targetEl=main, showHeading=true){
   const allOpenOrders = state.visits.filter(v=>v.status!=="取り消し").flatMap(v=>v.orders.map(o=>({...o, number:v.number}))).filter(o=>!["対応済み","処理キャンセル"].includes(o.status));
   const statusTableHtml = renderStatusTable(allOpenOrders, role?.dept || "市民課", "状態一覧（全課）", true);
   if(active && selOrderOf(active)?.status === "対応中"){
-    html += `<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:bold">待機者・依頼済み・全課状態一覧を表示（待機 ${waiting.length}人 / 進行中 ${inProgress.length}件）</summary>${waitingHtml}${inProgressHtml}${statusTableHtml}</details>`;
+    html += `<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:bold">待機者・依頼済み・全課状態一覧を表示（待機 ${waiting.length}人 / 進行中 ${inProgress.length}件${holds.length ? ` / 確認待ち ${holds.length}件` : ""}）</summary>${waitingHtml}${inProgressHtml}${statusTableHtml}</details>`;
   } else {
     html += waitingHtml + inProgressHtml + statusTableHtml;
   }
@@ -491,6 +500,8 @@ function renderSelection(targetEl=main, showHeading=true){
   const backWin = $("#back-to-window", targetEl);
   if(backWin) backWin.onclick = ()=>setRole({kind:"window", dept: role.backDept});
   bindManualFix(targetEl);
+  targetEl.querySelectorAll("[data-hold-go]").forEach(b=>b.onclick=()=>act("/api/order/hold",{order_id:+b.dataset.holdGo, decision:"続ける"}));
+  targetEl.querySelectorAll("[data-hold-cancel]").forEach(b=>b.onclick=()=>{ if(confirm("本当に取り消しますか")) act("/api/order/hold",{order_id:+b.dataset.holdCancel, decision:"取り消す"},"取り消しました"); });
   targetEl.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>act("/api/order/start",{order_id:+b.dataset.start}));
   targetEl.querySelectorAll("[data-cancelvisit]").forEach(b=>b.onclick=()=>{ if(confirm("未完了の以降の手続きをすべて取り消しますか？（すでに終わった手続きは有効として残ります）")) act("/api/visit/cancel",{visit_id:+b.dataset.cancelvisit},"取り消しました"); });
   targetEl.querySelectorAll("[data-seltab]").forEach(b=>b.onclick=()=>{ ui.selTab=b.dataset.seltab; ui.selCat="すべて"; ui.selQuery=""; renderSelection(targetEl, showHeading); });
@@ -581,7 +592,7 @@ function renderWindow(){
   const oohTopBanner = isOohTop ? `<div class="notice notice-error"><strong>現在は時間外（または受付停止中）です（営業時間 ${esc(bhTop.start)}〜${esc(bhTop.end)}）。</strong>新規の自動呼び出しは行われません（時間外特別対応で対応できます）。</div>` : "";
   let html = `<h2>${esc(deptName(dept))}（${esc(ui.winCounter)}）</h2>
   <div class="row">${counters.map(c=>`<button class="btn-${c===ui.winCounter?"main":"sub"} ${counterTabClass(dept, c, orders)}" data-counter="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-  <p class="legend">状態の印: ○ 待機中 ▶ 呼び出し中 ● 対応中 ■ バックオフィス中 ▲ 前提の確認待ち △ 呼び出し不在 ✓ 対応済み × 取り消し</p>${closeBannerHtml(state?.close_summary)}${oohTopBanner}`;
+  <p class="legend">状態の印: <span class="nowrap">○ 待機中</span> <span class="nowrap">▶ 呼び出し中</span> <span class="nowrap">● 対応中</span> <span class="nowrap">■ バックオフィス中</span> <span class="nowrap">▲ 前提の確認待ち</span> <span class="nowrap">△ 呼び出し不在</span> <span class="nowrap">✓ 対応済み</span> <span class="nowrap">× 取り消し</span></p>${closeBannerHtml(state?.close_summary)}${oohTopBanner}`;
   const allDeptSeats = (state.seats[`${dept}|${ui.winCounter}`] || []).map(s => ({ct: ui.winCounter, ...s}));
   if(allDeptSeats.length === 1){
     const s = allDeptSeats[0];
@@ -633,7 +644,7 @@ function renderWindow(){
     const follow = mine.filter(o=>o.visit_id===g.visit_id && ["待機中","不在保留"].includes(o.status));
     return `<div class="card ${waitCardClass(g.orders)}"><strong>${g.number} 番</strong>${g.orders.map(o=>`
       <div style="margin-top:6px">${badge(o.status)} ${esc(o.procedure_name)} ${o.seat_no?counterBadge(o.seat_no+" 番窓口"):""} ${waitBadge(o)}
-      ${o.status==="対応中"?(()=>{ const tn = o.current_segment?.task_name || "未設定"; const tidNow = o.current_segment?.task_id || ""; const sm = o.current_segment?.started_at ? elapsedMin(o.current_segment.started_at) : null; const smStr = sm===null ? "" : (sm===0 ? "1分未満" : `${sm}分`); const pt = o.procedure_id==="DIRECT" ? (o.planned_tasks || []) : []; const doneSet = new Set(o.completed_task_ids || []); return `<div class="active-task-box ${tn==="未設定"?"is-unset":""}"><span class="task-label">現在の業務:</span><span>${esc(tn)}</span>${smStr?`<span class="task-elapsed">（${smStr}）</span>`:""}</div>${pt.length?`<div class="row" style="margin:4px 0 6px;align-items:center"><span class="muted">登録業務:</span>${pt.map(x=>{ const isCur = x.task_id===tidNow; const isDone = doneSet.has(x.task_id); if(isCur) return `<span class="badge st-対応中">● 実施中: ${esc(x.task_name)}</span>`; if(isDone) return `<span class="badge st-対応済み">✓ 済: ${esc(x.task_name)}</span>`; return `<span class="row" style="gap:2px"><button type="button" class="btn-main" data-quick-task="${o.id}|${esc(x.task_id)}" style="min-height:34px;padding:2px 10px;font-size:14px">→ 切替: ${esc(x.task_name)}</button><button type="button" class="btn-text" data-rem-active="${o.id}|${esc(x.task_id)}" style="min-height:34px;padding:0 4px" title="リストから外す">×</button></span>`; }).join("")}<button type="button" class="btn-sub" data-add-active="${o.id}" style="min-height:34px;padding:2px 10px;font-size:13px">＋ 業務を追加</button></div>`:""}`; })():""}
+      ${o.status==="対応中"?(()=>{ const tn = o.current_segment?.task_name || "未設定"; const tidNow = o.current_segment?.task_id || ""; const sm = o.current_segment?.started_at ? elapsedMin(o.current_segment.started_at) : null; const smStr = sm===null ? "" : (sm===0 ? "1分未満" : `${sm}分`); const pt = o.procedure_id==="DIRECT" ? (o.planned_tasks || []) : []; const doneSet = new Set(o.completed_task_ids || []); const wtMap = new Map((masters.work_tasks || []).map(t=>[t.id, t])); return `<div class="active-task-box ${tn==="未設定"?"is-unset":""}"><span class="task-label">現在の業務:</span><span>${esc(tn)}</span>${smStr?`<span class="task-elapsed">（${smStr}）</span>`:""}</div>${pt.length?`<div class="row" style="margin:4px 0 6px;align-items:center"><span class="muted">登録業務:</span>${pt.map(x=>{ const isCur = x.task_id===tidNow; const isDone = doneSet.has(x.task_id); if(isCur) return `<span class="badge st-対応中">● 実施中: ${esc(x.task_name)}</span>`; if(isDone) return `<span class="badge st-対応済み">✓ 済: ${esc(x.task_name)}</span>`; const wt = wtMap.get(x.task_id); if(!wt || wt.enabled===0) return `<span class="row" style="gap:2px"><span class="badge st-保留">（無効）${esc(x.task_name)}</span><button type="button" class="btn-text" data-rem-active="${o.id}|${esc(x.task_id)}" style="min-height:34px;padding:0 4px" title="リストから外す">×</button></span>`; return `<span class="row" style="gap:2px"><button type="button" class="btn-main" data-quick-task="${o.id}|${esc(x.task_id)}" style="min-height:34px;padding:2px 10px;font-size:14px">→ 切替: ${esc(x.task_name)}</button><button type="button" class="btn-text" data-rem-active="${o.id}|${esc(x.task_id)}" style="min-height:34px;padding:0 4px" title="リストから外す">×</button></span>`; }).join("")}<button type="button" class="btn-sub" data-add-active="${o.id}" style="min-height:34px;padding:2px 10px;font-size:13px">＋ 業務を追加</button></div>`:""}`; })():""}
       ${o.status==="呼び出し中" && o.procedure_id==="DIRECT"?buildInlineTaskSelector(o):""}
       <div class="row" style="margin-top:6px">
       ${o.status==="呼び出し中"?(o.procedure_id==="DIRECT" ? (()=>{ const cnt = (ui.preTasks[o.id]||[]).length; return cnt > 0 ? `<button class="btn-main" data-start="${o.id}">${o.is_resumed?"再度開始":"開始"}（${cnt}件の業務）</button>` : `<button class="btn-main" disabled>${o.is_resumed?"再度開始":"開始"}（業務をリストに追加してください）</button><button class="btn-sub" data-start-unset="${o.id}">業務未設定で開始</button>`; })() : `<button class="btn-main" data-start-single="${o.id}">${o.is_resumed?"再度開始":"開始"}</button>`)+`<button class="btn-warn" data-absent="${o.id}">不在にする</button><button class="btn-danger-sub" data-cancel="${o.id}">この手続きを取り消す</button>`:""}
@@ -670,15 +681,15 @@ function renderWindow(){
   main.innerHTML = html;
   const on = (sel, fn) => main.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
   on("[data-counter]", b=>{ ui.winCounter=b.dataset.counter; renderWindow(); });
-  on("[data-add-pretask]", b=>{ const oid = +b.dataset.addPretask; const selEl = main.querySelector(`[data-pretask="${oid}"]`); const tid = selEl ? selEl.value : ""; if(!tid){ toast("追加する業務を選択してください"); return; } const cur = ui.preTasks[oid] || []; if(!cur.includes(tid)) ui.preTasks[oid] = [...cur, tid]; renderWindow(); });
-  on("[data-del-pretask]", b=>{ const [oidStr, tid] = b.dataset.delPretask.split("|"); const oid = +oidStr; ui.preTasks[oid] = (ui.preTasks[oid] || []).filter(x=>x!==tid); renderWindow(); });
+  on("[data-add-pretask]", b=>{ const oid = +b.dataset.addPretask; const selEl = main.querySelector(`[data-pretask="${oid}"]`); const tid = selEl ? selEl.value : ""; if(!tid){ toast("追加する業務を選択してください"); return; } const cur = ui.preTasks[oid] || []; if(!cur.includes(tid)){ ui.preTasks[oid] = [...cur, tid]; savePreTasks(); } renderWindow(); });
+  on("[data-del-pretask]", b=>{ const [oidStr, tid] = b.dataset.delPretask.split("|"); const oid = +oidStr; ui.preTasks[oid] = (ui.preTasks[oid] || []).filter(x=>x!==tid); savePreTasks(); renderWindow(); });
   on("[data-pick-other]", b=>{ const o = mine.find(x=>x.id===+b.dataset.pickOther); if(o) openTaskPicker(o, "preselect"); });
   on("[data-quick-task]", b=>{ const [oidStr, tid] = b.dataset.quickTask.split("|"); act("/api/order/task", {order_id:+oidStr, task_id:tid}, "業務を切り替えました"); });
   on("[data-rem-active]", b=>{ const [oidStr, tid] = b.dataset.remActive.split("|"); act("/api/order/task/remove", {order_id:+oidStr, task_id:tid}, "業務をリストから外しました"); });
   on("[data-add-active]", b=>{ const o = mine.find(x=>x.id===+b.dataset.addActive); if(o) openTaskPicker(o, "add_active"); });
-  on("[data-start]", async b=>{ const oid = +b.dataset.start; const tids = ui.preTasks[oid] || []; delete ui.preTasks[oid]; await act("/api/order/start",{order_id:oid, task_ids:tids}); });
+  on("[data-start]", async b=>{ const oid = +b.dataset.start; const tids = ui.preTasks[oid] || []; delete ui.preTasks[oid]; savePreTasks(); await act("/api/order/start",{order_id:oid, task_ids:tids}); });
   on("[data-start-single]", async b=>{ const oid = +b.dataset.startSingle; const o = mine.find(x=>x.id===oid); const linked = (masters?.work_tasks || []).find(t => t.enabled !== 0 && t.procedure_id === o?.procedure_id); const tid = o?.last_task_id || linked?.id || ""; await act("/api/order/start",{order_id:oid, task_id:tid}); });
-  on("[data-start-unset]", async b=>{ const oid = +b.dataset.startUnset; delete ui.preTasks[oid]; await act("/api/order/start",{order_id:oid, task_ids:[]}); });
+  on("[data-start-unset]", async b=>{ const oid = +b.dataset.startUnset; delete ui.preTasks[oid]; savePreTasks(); await act("/api/order/start",{order_id:oid, task_ids:[]}); });
   on("[data-switch-task]", b=>{ const o = mine.find(x=>x.id===+b.dataset.switchTask); if(o) openTaskPicker(o, "switch"); });
   on("[data-end]", async b=>{ const d = await act("/api/order/end",{order_id:+b.dataset.end}); if(d && d.visit_completed) toast("この方の手続きは、すべて終わりました"); });
   on("[data-back]", b=>act("/api/order/backoffice/start",{order_id:+b.dataset.back}));
@@ -1555,7 +1566,7 @@ function renderDashboard(body){
   </div>
   <div id="db-out"></div>`;
   let lastData = null;
-  const fmt = v => (v === null || v === undefined) ? "―" : (v === 0 ? "0分" : (v > 0 && v < 1 ? "1分未満" : `${Math.round(v)}分`));
+  const fmt = v => (v === null || v === undefined) ? "―" : (v >= 0 && v < 1 ? "1分未満" : `${Math.round(v)}分`);
   const draw = () => {
     if(!lastData) return;
     const s = lastData.summary;
@@ -1595,7 +1606,7 @@ function renderDashboard(body){
         <thead><tr><th>課名</th><th>手続き名</th><th>待機人数</th><th>対応中人数</th><th>現在の平均待ち</th><th>現在の最長待ち</th><th>現在の最長対応</th></tr></thead>
         <tbody>
           ${rtFiltered.map(r => {
-            const warn = Math.max(r.current_max_wait, r.current_max_active) >= 15;
+            const warn = Math.max(r.current_max_wait || 0, r.current_max_active || 0) >= 15;
             return `<tr${warn ? ' class="row-warn"' : ''}>
               <td>${esc(deptName(r.dept_id))}</td>
               <td><b>${esc(r.procedure_name)}</b></td>
@@ -1616,10 +1627,11 @@ function renderDashboard(body){
           const pPct = (d.total_proc / maxDeptTotal * 100).toFixed(1);
           const bPct = (d.total_back / maxDeptTotal * 100).toFixed(1);
           return `<div class="card" style="margin:6px 0;padding:10px 14px">
-            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <div class="row" style="justify-content:space-between;margin-bottom:4px">
               <strong>${esc(deptName(d.dept_id))}</strong>
-              <span>来庁 <b>${d.visitors_total}</b>人 ／ 終了 <b>${d.visitors_done}</b>人 ／ <span class="badge">待機 ${d.waiting_visitors ?? d.waiting_now}人（${d.waiting_now}件）</span> <span class="badge">対応中 ${d.active_visitors ?? d.active_now}人（${d.active_now}件）</span> ／ 現在の平均待ち <b>${fmt(d.current_avg_wait)}</b>（最長 ${fmt(d.current_max_wait)}）</span>
+              <span>期間実績: 来庁 <b>${d.visitors_total}</b>人 ／ 終了 <b>${d.visitors_done}</b>人</span>
             </div>
+            <div style="margin-bottom:6px;font-size:14px">現在: <span class="badge">待機 ${d.waiting_visitors ?? d.waiting_now}人（${d.waiting_now}件）</span> <span class="badge">対応中 ${d.active_visitors ?? d.active_now}人（${d.active_now}件）</span> ／ 現在の平均待ち <b>${fmt(d.current_avg_wait)}</b>（最長 ${fmt(d.current_max_wait)}）</div>
             ${d.total_minutes > 0 ? `<div class="db-bar" style="height:18px"><span style="width:${wPct}%;background:#2f6feb"></span><span style="width:${pPct}%;background:#00875f"></span><span style="width:${bPct}%;background:#d97706"></span></div>` : `<div class="muted" style="font-size:13px">完了実績なし（集計待ち）</div>`}
             <div class="muted" style="margin-top:4px">完了手続き ${d.count}件 ／ 総負荷 ${fmt(d.total_minutes)}（実績平均待ち ${fmt(d.avg_wait)}・対応 ${fmt(d.avg_proc)}）</div>
           </div>`;

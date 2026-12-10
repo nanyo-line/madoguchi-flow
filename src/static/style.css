@@ -27,7 +27,7 @@ h3 { font-size: 19px; margin: 16px 0 8px; }
 .purpose-btn.selected { background: #eef6ff; border-color: #0017c1; }
 .purpose-btn.selected::after { content: "✓ 選択中"; position: absolute; top: 8px; right: 10px; font-size: 14px; color: #0017c1; font-weight: bold; white-space: nowrap; }
 .big-number { font-size: 96px; font-weight: bold; text-align: center; line-height: 1.2; }
-.badge { display: inline-block; border: 1px solid #767676; border-radius: 999px; padding: 0 10px; font-size: 14px; margin-right: 4px; }
+.badge { display: inline-block; border: 1px solid #767676; border-radius: 999px; padding: 0 10px; font-size: 14px; margin-right: 4px; white-space: nowrap; }
 .st-対応中 { background: #eef6ff; } .st-呼び出し中 { background: #fff4e0; } .st-待機中 { background: #fff; }
 .st-対応済み, .st-完了 { background: #eef8f2; } .st-保留, .st-不在保留 { background: #fdf0ef; } .st-裏作業中 { background: #f3efff; }
 .notice { border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
@@ -73,7 +73,7 @@ label { display: block; font-weight: bold; margin-top: 8px; }
 .seat-active { background: #eef6ff; border: 2px solid #0017c1; }
 .seat-backoffice { background: #f3efff; border: 2px solid #7a5af8; }
 .seat-suspended { background: #f0f0f0; border: 1px dashed #767676; color: #555; }
-.counter-tag { display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: bold; font-size: 14px; background: #e8f0fe; color: #0017c1; border: 1px solid #2f6feb; }
+.counter-tag { display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: bold; font-size: 14px; background: #e8f0fe; color: #0017c1; border: 1px solid #2f6feb; white-space: nowrap; }
 .counter-tag.is-special { background: #fff4e0; color: #9c4221; border: 2px solid #d97706; }
 .purpose-btn.has-orders { background: #fff4e0; border-color: #d97706; font-weight: bold; }
 .order-count-badge { display: inline-block; background: #b25000; color: #fff; border-radius: 999px; padding: 0 8px; font-size: 13px; margin-left: 6px; vertical-align: middle; }
@@ -142,7 +142,7 @@ label { display: block; font-weight: bold; margin-top: 8px; }
 .admin-danger-zone { margin-top: 16px; padding: 10px 14px; border: 1px dashed #b42318; border-radius: 8px; background: #fff9f9; }
 .file-label-btn { display: inline-flex; align-items: center; background: #fff; color: #1a1a1a; border: 1px solid #767676; border-radius: 6px; padding: 8px 16px; min-height: 44px; cursor: pointer; font-weight: normal; margin: 0; }
 .sticky-issue-bar { position: sticky; bottom: 0; background: #fff; border-top: 2px solid #0017c1; padding: 10px 12px; margin-top: 12px; z-index: 5; box-shadow: 0 -2px 8px rgba(0,0,0,.08); }
-.wait-badge { display: inline-block; font-size: 13px; font-weight: bold; padding: 1px 8px; border-radius: 999px; background: #f2f4f7; color: #344054; border: 1px solid #d0d5dd; margin-left: 4px; }
+.wait-badge { display: inline-block; font-size: 13px; font-weight: bold; padding: 1px 8px; border-radius: 999px; background: #f2f4f7; color: #344054; border: 1px solid #d0d5dd; margin-left: 4px; white-space: nowrap; }
 .wait-badge.wait-warn { background: #fff4e0; color: #b25000; border-color: #d97706; }
 .wait-badge.wait-danger { background: #fdf0ef; color: #b42318; border-color: #b42318; }
 .card-wait-warn { border-left: 6px solid #d97706; background: #fffdf7; }
