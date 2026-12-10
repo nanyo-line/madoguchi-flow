@@ -1,0 +1,11 @@
+{
+  "admin_pass_sha256": "e7698a7ae5f8645ddb60c929a73abcbe013674176960ae9aebbfd7df1a7de75d",
+  "close_time": "17:15",
+  "database": {
+    "kind": "sqlite"
+  },
+  "db_path": "data/madoguchi.db",
+  "master_path": "master.json",
+  "port": 8080,
+  "test_ignore_schedule": false
+}
