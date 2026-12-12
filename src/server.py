@@ -733,7 +733,7 @@ def reset_to_initial(database):
 def main():
     port = int(CFG.get("port", 8080))
     srv = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    print(f"窓口フローを起動しました: http://localhost:{port}")
+    print(f"窓口フロー デモを起動しました: http://localhost:{port}")
     srv.serve_forever()
 
 

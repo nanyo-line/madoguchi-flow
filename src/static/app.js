@@ -1,4 +1,4 @@
-// 窓口フロー画面（UI定義書の画面構成・文言に沿う）
+// 窓口フロー デモ画面（UI定義書の画面構成・文言に沿う）
 const $ = (s, el=document) => el.querySelector(s);
 const main = $("#main");
 let state = null, masters = null;
@@ -242,6 +242,15 @@ function closeBannerHtml(cs){
   const intText = cs.interrupted_count > 0 ? `途中終了 ${cs.interrupted_count}件（${esc(nums)}）` : "途中終了 0件";
   return `<div class="notice notice-info"><strong>本日は閉庁締め済みです</strong>（${esc(cs.at || "")} 実行／完了 ${cs.done_count || 0}件・${intText}）</div>`;
 }
+function prevDayBannerHtml(list, dept, counter){
+  const items = (list || []).filter(x => (!dept || x.dept_id === dept) && (!counter || x.counter_type === counter));
+  if(!items.length) return "";
+  return items.map(x => {
+    const parts = Object.entries(x.counts_by_status || {}).map(([st, cnt]) => `${word(st)}のまま ${cnt}件`).join(" ／ ");
+    const maxW = x.max_wait_min > 0 ? `・最長 ${Math.round(x.max_wait_min)}分待ち` : "";
+    return `<div class="notice notice-error"><strong>前日（${esc(x.last_date)}）の未完了のお知らせ（${esc(deptName(x.dept_id))}・${esc(x.counter_type)}）:</strong> 手続きを終えずに終わった方が <strong>${x.visitors}人（${x.orders}件）</strong> います（${esc(parts)}${maxW}）。</div>`;
+  }).join("");
+}
 function waitCardClass(list){
   const maxM = Math.max(0, ...(list||[]).map(o=>statusElapsedMin(o)||0));
   return maxM >= 60 ? "card-wait-danger" : (maxM >= 30 ? "card-wait-warn" : "");
@@ -378,7 +387,7 @@ function renderSelection(targetEl=main, showHeading=true){
   const active = visits.find(v=>["呼び出し中","対応中"].includes(selOrderOf(v).status));
   const waiting = visits.filter(v=>selOrderOf(v).status==="待機中");
   let html = showHeading ? `<div class="row" style="justify-content:space-between;align-items:center"><h2>総合窓口（選定）</h2>${role?.backDept?`<button class="btn-sub" id="back-to-window">${esc(deptName(role.backDept))}の窓口へ戻る</button>`:""}</div>` : "";
-  if(showHeading) html += closeBannerHtml(state?.close_summary);
+  if(showHeading) html += closeBannerHtml(state?.close_summary) + prevDayBannerHtml(state?.prev_day_summary, role?.dept || "市民課", "総合窓口");
   const holds = state.visits.filter(v=>v.status!=="取り消し").flatMap(v=>v.orders.map(o=>({...o, number:v.number}))).filter(o=>o.status==="保留");
   if(holds.length) html += `<div class="notice notice-error">前提の確認待ちが ${holds.length}件あります: ` + holds.map(o=>`${o.number} 番「${esc(o.procedure_name)}」${o.prereq_reason?`（${esc(o.prereq_reason)}）`:""} <button class="btn-sub" data-hold-go="${o.id}">続ける</button> <button class="btn-sub" data-hold-cancel="${o.id}">取り消す</button>`).join(" ／ ") + `</div>`;
   let curEv = null, evIds = [], baseMap = new Set(), targetEvs = new Set(), preMap = {};
@@ -406,7 +415,8 @@ function renderSelection(targetEl=main, showHeading=true){
           const cls = pr.type === "必須" ? "prereq-chip prereq-must" : "prereq-chip prereq-opt";
           return `<div class="${cls}">${pr.type==="必須"?"必須前提":"先に推奨"}: ${esc(procById(pr.prereq_procedure_id)?.name||pr.prereq_procedure_id)}${pr.note?"（"+esc(pr.note)+"）":""}</div>`;
         }).join("");
-        return `<label class="proc-item ${tgt?"target-proc":""}" style="font-weight:normal;border:1px solid #e5e5e5"><input type="checkbox" data-proc="${p.id}" ${ui.selChecked.has(p.id)?"checked":""} style="min-height:auto"> <strong>${esc(p.name)}</strong>${isBase?`<span class="base-badge">基本</span>`:""}<div class="muted">${esc(deptName(p.dept_id))}／${counterBadge(p.counter_type)}</div>${presHtml}</label>`;
+        const isSusp = (state?.suspended_counters || []).includes(`${p.dept_id}|${p.counter_type}`);
+        return `<label class="proc-item ${tgt?"target-proc":""}" style="font-weight:normal;border:1px solid #e5e5e5"><input type="checkbox" data-proc="${p.id}" ${ui.selChecked.has(p.id)?"checked":""} style="min-height:auto"> <strong>${esc(p.name)}</strong>${isBase?`<span class="base-badge">基本</span>`:""}${isSusp?` <span class="text-danger">⚠ 全席休止中</span>`:""}<div class="muted">${esc(deptName(p.dept_id))}／${counterBadge(p.counter_type)}</div>${presHtml}</label>`;
       }).join("")
     }</div></div>`;
     }).join("");
@@ -592,7 +602,7 @@ function renderWindow(){
   const oohTopBanner = isOohTop ? `<div class="notice notice-error"><strong>現在は時間外（または受付停止中）です（営業時間 ${esc(bhTop.start)}〜${esc(bhTop.end)}）。</strong>新規の自動呼び出しは行われません（時間外特別対応で対応できます）。</div>` : "";
   let html = `<h2>${esc(deptName(dept))}（${esc(ui.winCounter)}）</h2>
   <div class="row">${counters.map(c=>`<button class="btn-${c===ui.winCounter?"main":"sub"} ${counterTabClass(dept, c, orders)}" data-counter="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-  <p class="legend">状態の印: <span class="nowrap">○ 待機中</span> <span class="nowrap">▶ 呼び出し中</span> <span class="nowrap">● 対応中</span> <span class="nowrap">■ バックオフィス中</span> <span class="nowrap">▲ 前提の確認待ち</span> <span class="nowrap">△ 呼び出し不在</span> <span class="nowrap">✓ 対応済み</span> <span class="nowrap">× 取り消し</span></p>${closeBannerHtml(state?.close_summary)}${oohTopBanner}`;
+  <p class="legend">状態の印: <span class="nowrap">○ 待機中</span> <span class="nowrap">▶ 呼び出し中</span> <span class="nowrap">● 対応中</span> <span class="nowrap">■ バックオフィス中</span> <span class="nowrap">▲ 前提の確認待ち</span> <span class="nowrap">△ 呼び出し不在</span> <span class="nowrap">✓ 対応済み</span> <span class="nowrap">× 取り消し</span></p>${closeBannerHtml(state?.close_summary)}${prevDayBannerHtml(state?.prev_day_summary, dept, ui.winCounter)}${oohTopBanner}`;
   const allDeptSeats = (state.seats[`${dept}|${ui.winCounter}`] || []).map(s => ({ct: ui.winCounter, ...s}));
   if(allDeptSeats.length === 1){
     const s = allDeptSeats[0];
@@ -1599,6 +1609,26 @@ function renderDashboard(body){
         <div class="kpi-card"><div class="muted"><span class="nowrap">平均実対応</span> / <span class="nowrap">平均バックオフィス</span></div><div class="kpi-val">${fmt(s.avg_proc_minutes)} / ${fmt(s.avg_back_minutes)}</div></div>
         <div class="kpi-card"><div class="muted">平均つなぎ時間 / 不在件数</div><div class="kpi-val">${fmt(s.avg_gap_minutes)} / ${s.absent_count} 件</div></div>
       </div>
+
+      ${(() => {
+        const pd = (lastData.prev_day_summary || []).filter(x => !deptFilter || x.dept_id === deptFilter);
+        if(!pd.length) return "";
+        return `<h4>前日未完了の窓口別サマリー（日替わり締め記録）</h4>
+        <table>
+          <thead><tr><th>課名</th><th>窓口名</th><th>最終日</th><th>未完了人数</th><th>件数</th><th>内訳（残った状態別）</th><th>最長待ち</th></tr></thead>
+          <tbody>
+            ${pd.map(x => `<tr>
+              <td>${esc(deptName(x.dept_id))}</td>
+              <td>${esc(x.counter_type)}</td>
+              <td>${esc(x.last_date)}</td>
+              <td><b>${x.visitors} 人</b></td>
+              <td>${x.orders} 件</td>
+              <td>${esc(Object.entries(x.counts_by_status||{}).map(([st,c])=>`${word(st)}のまま ${c}件`).join(" ／ "))}</td>
+              <td>${fmt(x.max_wait_min)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>`;
+      })()}
 
       <h4>リアルタイム詰まり状況（今この瞬間、時間がかかっている手続き）</h4>
       ${rtFiltered.length === 0 ? `<div class="notice notice-ok">現在、待機中・対応中の手続きはありません。</div>` : `

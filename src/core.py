@@ -78,19 +78,42 @@ def event(db, visit_id, order_id, kind, detail=None, at=None):
 
 # ---------- 訪問と選定 ----------
 
+def _is_counter_suspended(db, dept_id, counter_type, date=None):
+    date = date or today_str()
+    seats = seats_for(db, dept_id, counter_type)
+    if seats:
+        return all(s["suspended"] for s in seats)
+    st1 = db.one("SELECT status FROM seat_states WHERE dept_id=? AND counter_type=? AND date=? AND seat_no=1",
+                 (dept_id, counter_type, date))
+    return bool(st1 and st1["status"] == "休止")
+
+
+def _find_open_counter_in_dept(db, dept_id, exclude_counter=None):
+    rows = db.q("SELECT DISTINCT counter_type FROM calendar_cells WHERE dept_id=?", (dept_id,))
+    cands = [r["counter_type"] for r in rows if r["counter_type"] != exclude_counter]
+    prio = {"手続き用窓口": 0, GENERAL_COUNTER: 1}
+    cands.sort(key=lambda c: (prio.get(c, 9), c))
+    for ct in cands:
+        cs = db.one("SELECT enabled FROM counter_settings WHERE dept_id=? AND counter_type=?", (dept_id, ct))
+        if cs is not None and not cs["enabled"]:
+            continue
+        if not _is_counter_suspended(db, dept_id, ct):
+            return ct
+    return None
+
+
 def create_visit(db, purposes, proxy=False):
     date = today_str()
-    r_date = db.one("SELECT value FROM settings WHERE key='number_reset_date'")
-    r_vid = db.one("SELECT value FROM settings WHERE key='number_reset_visit_id'")
-    min_vid = int(r_vid["value"]) if (r_date and r_date["value"] == date and r_vid and r_vid["value"]) else 0
-    row = db.one("SELECT COALESCE(MAX(number),0) AS n FROM visits WHERE date=? AND id>?", (date, min_vid))
+    row = db.one("SELECT COALESCE(MAX(number),0) AS n FROM visits WHERE date=?", (date,))
     number = row["n"] + 1
     vid = db.run("INSERT INTO visits(number, date, created_at, purposes, proxy, status) VALUES(?,?,?,?,?,?)",
                  (number, date, now_iso(), json.dumps(purposes, ensure_ascii=False), 1 if proxy else 0, "受付済み"))
     event(db, vid, None, "目的タップ", "・".join(purposes))
-    # 用件ごとのデフォルト窓口設定を確認（1つでも総合窓口ルートがあれば総合窓口優先）
+    # 用件ごとのデフォルト窓口設定を確認（1つでも総合窓口ルート、または休止かつ課内振替不可なら総合窓口優先）
     direct_targets = []
     use_general = False
+    suspended_notes = []
+    redirect_notes = []
     for p in purposes:
         rp = db.one("SELECT * FROM reception_purposes WHERE label=?", (p,))
         if not rp or rp["route_type"] != "direct" or not rp["dept_id"] or not rp["counter_type"]:
@@ -101,7 +124,19 @@ def create_visit(db, purposes, proxy=False):
         if cs is not None and not cs["enabled"]:
             use_general = True
             break
-        direct_targets.append((rp["dept_id"], rp["counter_type"], p))
+        target_ct = rp["counter_type"]
+        if _is_counter_suspended(db, rp["dept_id"], target_ct, date):
+            drow_s = db.one("SELECT name FROM departments WHERE id=?", (rp["dept_id"],))
+            dname_s = drow_s["name"] if drow_s else rp["dept_id"]
+            alt_ct = _find_open_counter_in_dept(db, rp["dept_id"], target_ct)
+            if alt_ct:
+                redirect_notes.append(f"{dname_s}（{target_ct}）は全席休止中のため、{dname_s}（{alt_ct}）へ振り替えました")
+                target_ct = alt_ct
+            else:
+                suspended_notes.append(f"{dname_s}（{target_ct}）")
+                use_general = True
+                break
+        direct_targets.append((rp["dept_id"], target_ct, p))
     if use_general or not direct_targets:
         sel_proc = db.one("SELECT dept_id, counter_type FROM procedures WHERE id=?", (SEL_PROC,))
         g_dept = sel_proc["dept_id"] if sel_proc else GENERAL_DEPT
@@ -110,7 +145,10 @@ def create_visit(db, purposes, proxy=False):
         auto_call_all(db)
         drow = db.one("SELECT name FROM departments WHERE id=?", (g_dept,))
         g_dname = drow["name"] if drow else g_dept
-        return {"visit_id": vid, "number": number, "route": "general", "guidance": f"{g_dname}（{g_counter}）へお越しください"}
+        guidance = f"{g_dname}（{g_counter}）へお越しください"
+        if suspended_notes:
+            guidance = f"※{'・'.join(suspended_notes)}は現在全席休止中のため、本日の手続きはできません\n（ご相談のみ{g_dname}（{g_counter}）で承ります）"
+        return {"visit_id": vid, "number": number, "route": "general", "guidance": guidance}
     grouped = {}
     for d_id, ct, lbl in direct_targets:
         grouped.setdefault((d_id, ct), []).append(lbl)
@@ -127,6 +165,8 @@ def create_visit(db, purposes, proxy=False):
         guidance = f"{target_labels[0]}へお越しください"
     else:
         guidance = "次の順番でお越しください\n" + "\n".join(f"{i}. {lbl}" for i, lbl in enumerate(target_labels, 1))
+    if redirect_notes:
+        guidance = "※" + "／".join(dict.fromkeys(redirect_notes)) + "\n" + guidance
     return {"visit_id": vid, "number": number, "route": "direct", "guidance": guidance}
 
 
@@ -188,7 +228,12 @@ def issue_orders(db, visit_id, procedure_ids):
         if not proc:
             continue
         ptype, poid = _link_prereq(db, visit_id, pid)
-        oid = _create_order(db, visit_id, pid, proc["name"], proc["dept_id"], proc["counter_type"], ptype, poid)
+        ct_use = proc["counter_type"]
+        if _is_counter_suspended(db, proc["dept_id"], ct_use):
+            alt_ct = _find_open_counter_in_dept(db, proc["dept_id"], ct_use)
+            if alt_ct:
+                ct_use = alt_ct
+        oid = _create_order(db, visit_id, pid, proc["name"], proc["dept_id"], ct_use, ptype, poid)
         created.append(oid)
     if sel and sel["status"] in ("待機中", "呼び出し中", "対応中"):
         if sel["status"] != "対応中":
@@ -206,7 +251,12 @@ def add_order(db, visit_id, procedure_id):
     if not proc:
         raise ValueError("手続きが見つかりません")
     ptype, poid = _link_prereq(db, visit_id, procedure_id)
-    oid = _create_order(db, visit_id, procedure_id, proc["name"], proc["dept_id"], proc["counter_type"], ptype, poid)
+    ct_use = proc["counter_type"]
+    if _is_counter_suspended(db, proc["dept_id"], ct_use):
+        alt_ct = _find_open_counter_in_dept(db, proc["dept_id"], ct_use)
+        if alt_ct:
+            ct_use = alt_ct
+    oid = _create_order(db, visit_id, procedure_id, proc["name"], proc["dept_id"], ct_use, ptype, poid)
     auto_call_all(db)
     return oid
 
@@ -799,7 +849,82 @@ def special_out_of_hours(db, order_id, approve):
     return {"ok": True, "approved": False}
 
 
+def get_prev_day_summary(db):
+    today = today_str()
+    d_row = db.one("SELECT value FROM settings WHERE key='prev_day_summary_date'")
+    s_row = db.one("SELECT value FROM settings WHERE key='prev_day_unfinished_summary'")
+    if d_row and d_row["value"] == today and s_row and s_row["value"]:
+        try:
+            return json.loads(s_row["value"])
+        except Exception:
+            return []
+    return []
+
+
+def auto_rollover_prev_days(db):
+    """前日以前の未完了訪問・手続きを日替わりで記録付き『途中終了』にし、窓口別サマリーを保存する（Issue #60）"""
+    with db.lock:
+        today = today_str()
+        old_visits = db.q(
+            "SELECT id, date, number, created_at FROM visits WHERE date < ? AND status NOT IN ('完了','途中終了','取り消し')",
+            (today,),
+        )
+        if not old_visits:
+            return []
+        existing = get_prev_day_summary(db)
+        by_counter = {(x["dept_id"], x["counter_type"]): dict(x) for x in existing}
+        for k in by_counter:
+            by_counter[k]["counts_by_status"] = dict(by_counter[k].get("counts_by_status") or {})
+            by_counter[k]["_visitors"] = set()
+        now_dt = now_jst()
+        for v in old_visits:
+            v_end_dt = min(now_dt, datetime.fromisoformat(f"{v['date']}T23:59:59+09:00"))
+            v_end_iso = v_end_dt.isoformat(timespec="seconds")
+            open_orders = db.q(
+                "SELECT id, dept_id, counter_type, status, created_at FROM orders "
+                "WHERE visit_id=? AND status NOT IN ('対応済み','処理キャンセル','途中終了')",
+                (v["id"],),
+            )
+            for o in open_orders:
+                key = (o["dept_id"], o["counter_type"])
+                ent = by_counter.setdefault(key, {
+                    "dept_id": o["dept_id"],
+                    "counter_type": o["counter_type"],
+                    "last_date": v["date"],
+                    "visitors": 0,
+                    "orders": 0,
+                    "max_wait_min": 0.0,
+                    "counts_by_status": {},
+                    "_visitors": set(),
+                })
+                if v["date"] > ent.get("last_date", ""):
+                    ent["last_date"] = v["date"]
+                ent["_visitors"].add(v["id"])
+                ent["orders"] += 1
+                st_lbl = o["status"]
+                ent["counts_by_status"][st_lbl] = ent["counts_by_status"].get(st_lbl, 0) + 1
+                c_dt = to_jst(datetime.fromisoformat(o["created_at"]))
+                w_m = max(0.0, (v_end_dt - c_dt).total_seconds() / 60.0)
+                if w_m > ent["max_wait_min"]:
+                    ent["max_wait_min"] = round(w_m, 1)
+                _close_open_segment(db, o["id"], at=v_end_iso)
+                db.run("UPDATE orders SET status='途中終了', seat_no=NULL WHERE id=?", (o["id"],))
+                event(db, v["id"], o["id"], "状態変更", f"日替わり締め（{st_lbl}のまま）")
+            db.run("UPDATE visits SET status='途中終了' WHERE id=?", (v["id"],))
+            event(db, v["id"], None, "状態変更", "途中終了（日替わり締め）")
+        out = []
+        for ent in by_counter.values():
+            v_set = ent.pop("_visitors", set())
+            ent["visitors"] = max(ent.get("visitors", 0), len(v_set)) if not ent.get("visitors") else ent["visitors"] + len(v_set)
+            out.append(ent)
+        out.sort(key=lambda x: x["orders"], reverse=True)
+        for k, val in (("prev_day_summary_date", today), ("prev_day_unfinished_summary", json.dumps(out, ensure_ascii=False))):
+            db.run("INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (k, val))
+        return out
+
+
 def full_state(db):
+    auto_rollover_prev_days(db)
     date = today_str()
     visits = db.q("SELECT * FROM visits WHERE date=? ORDER BY number", (date,))
     orders = db.q("SELECT * FROM orders WHERE visit_id IN (SELECT id FROM visits WHERE date=?) ORDER BY queue_key, id", (date,))
@@ -857,6 +982,7 @@ def full_state(db):
     calls = [o for o in orders if o["status"] in ("呼び出し中", "対応中")]
     calls.sort(key=lambda o: o["id"], reverse=True)
     ooh_keys = [f"{c['dept_id']}|{c['counter_type']}" for c in counters if is_counter_out_of_hours(db, c["dept_id"], c["counter_type"])]
+    susp_keys = [f"{c['dept_id']}|{c['counter_type']}" for c in counters if _is_counter_suspended(db, c["dept_id"], c["counter_type"], date)]
     bh = get_business_hours(db)
     now_m = now_jst().hour * 60 + now_jst().minute
     is_bh = (bh["start_min"] <= now_m < bh["end_min"])
@@ -869,8 +995,9 @@ def full_state(db):
         except Exception:
             close_summary = None
     return {"date": date, "visits": visits, "seats": seats, "waiting_counts": waiting_counts,
-            "calls": calls, "bands": BANDS, "out_of_hours_keys": ooh_keys,
-            "is_business_hours_now": is_bh, "business_hours": bh, "close_summary": close_summary}
+            "calls": calls, "bands": BANDS, "out_of_hours_keys": ooh_keys, "suspended_counters": susp_keys,
+            "is_business_hours_now": is_bh, "business_hours": bh, "close_summary": close_summary,
+            "prev_day_summary": get_prev_day_summary(db)}
 
 
 # ---------- 集計 ----------
@@ -1126,7 +1253,9 @@ def calendar_slot_stats(db, orders, order_metrics, first_start_map, now_dt, decl
 
 def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
     """ボトルネック可視化ダッシュボード用の集計データ（在庁時間・リアルタイム滞留・課別進捗・時間帯別）を返す"""
+    auto_rollover_prev_days(db)
     now_dt = now_jst()
+    today_s = today_str()
     evs = db.q("SELECT visit_id, order_id, kind, at FROM events WHERE substr(at,1,10) BETWEEN ? AND ? ORDER BY at", (date_from, date_to))
     visits_rows = db.q("SELECT id, number, date, created_at, status FROM visits WHERE date BETWEEN ? AND ? AND status<>'取り消し'", (date_from, date_to))
     orders = db.q(
@@ -1138,7 +1267,8 @@ def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
     live_orders = db.q(
         "SELECT o.id, o.visit_id, o.procedure_name, o.dept_id, o.status, o.created_at "
         "FROM orders o JOIN visits v ON v.id=o.visit_id "
-        "WHERE v.status<>'取り消し' AND o.status IN ('待機中', '呼び出し中', '対応中', '裏作業中')"
+        "WHERE v.date=? AND v.status<>'取り消し' AND o.status IN ('待機中', '呼び出し中', '対応中', '裏作業中')",
+        (today_s,),
     )
     all_depts_list = sorted({o["dept_id"] for o in orders} | {o["dept_id"] for o in live_orders})
     if dept_id:
@@ -1522,6 +1652,7 @@ def dashboard_stats(db, date_from, date_to, granularity="hour", dept_id=""):
         "summary": summary,
         "by_procedure": by_procedure,
         "by_task": by_task,
+        "prev_day_summary": get_prev_day_summary(db),
         "by_dept": by_dept,
         "realtime_procedures": realtime_procedures,
         "visit_journeys": visit_journeys[:50],
